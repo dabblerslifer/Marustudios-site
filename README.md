@@ -7,6 +7,11 @@ A single-page site (no build step) for Maru Studio's fan waitlist. Host it free 
 2. In the repo, go to Settings › Pages. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`.
 3. The site is live at `https://<account>.github.io/<repo>/` within a minute or two.
 
+## Pages
+- `index.html`: the fan waitlist
+- `example.html`: an interactive walkthrough of a hypothetical deal
+- `site.css`: shared styles
+
 ## Turn on the sign-up form
 GitHub Pages can't store form entries, so the form posts to Formspree (free up to 50 sign-ups a month; paid plans go higher).
 1. Create a free account at formspree.io and make a new form.

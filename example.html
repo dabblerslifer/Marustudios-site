@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How a Maru deal works · An example film</title>
+<meta name="description" content="Walk through a hypothetical Maru film deal: underwriting, investing from $500, escrow, and how investors get paid.">
+<meta property="og:title" content="How a Maru deal works">
+<meta property="og:description" content="A step-by-step walkthrough of a hypothetical film on Maru, from $500 to the premiere.">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.banner{background:var(--red-deep);color:var(--bone);text-align:center;padding:10px 20px;font-size:15px}
+.banner b{font-weight:600}
+.hero{padding:90px 0 70px}
+.hero h1{font-size:clamp(46px,8vw,104px)}
+.hero .lede{font-size:clamp(19px,2.2vw,24px);color:var(--grey);max-width:680px;margin:26px 0 0}
+.chap{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.chap a{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--grey);border:1px solid var(--rule-dark);padding:8px 12px;border-radius:999px}
+.chap a:hover{color:var(--bone);border-color:var(--grey)}
+.stepno{font-family:'JetBrains Mono',monospace;color:var(--red);font-size:15px;letter-spacing:2px;margin-bottom:16px}
+.bone .stepno{color:var(--red-deep)}
+section{padding:96px 0}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--grey);max-width:720px;margin-top:20px}
+.bone .sub{color:var(--muted)}
+
+/* film card */
+.film{display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:52px;align-items:start}
+@media(max-width:900px){.film{grid-template-columns:1fr}}
+.poster{aspect-ratio:2/3;background:linear-gradient(160deg,#3a1d14 0%,#121110 55%,#0b0b0a 100%);border:1px solid var(--rule-dark);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.poster::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f4f1ea 0%,#f4f1ea 38%,rgba(232,85,63,.35) 39%,transparent 70%);top:12%;left:15%;opacity:.9}
+.poster .pt{position:relative;font-family:'Archivo';font-weight:900;font-size:44px;line-height:.95;letter-spacing:-.02em}
+.poster .ps{position:relative;font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;color:var(--grey);margin-top:14px;text-transform:uppercase}
+.tag{display:inline-block;font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--rule-dark);padding:6px 10px;margin:0 8px 8px 0;color:var(--grey)}
+.log{font-size:22px;line-height:1.45;margin:18px 0 28px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule-dark)}
+.kv div{padding:18px 0;border-bottom:1px solid var(--rule-dark)}
+.kv .l{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey)}
+.kv .v{font-family:'Archivo';font-weight:800;font-size:28px;margin-top:6px}
+@media(max-width:560px){.kv{grid-template-columns:1fr 1fr}}
+.bar{height:14px;background:var(--rule-dark);margin-top:28px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--red);width:64%}
+.barl{display:flex;justify-content:space-between;color:var(--grey);font-size:15px;margin-top:10px}
+
+/* underwriting */
+.uw{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:52px}
+@media(max-width:900px){.uw{grid-template-columns:1fr 1fr}}
+.uwc{border-top:2px solid var(--black);padding-top:20px}
+.uwc .s{font-family:'Archivo';font-weight:900;font-size:44px}
+.uwc .s small{font-size:18px;color:var(--muted);font-weight:600}
+.uwc h3{font-size:20px;margin-top:6px}
+.uwc p{color:var(--muted);font-size:15px;margin-top:8px}
+.verdict{margin-top:40px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--black);color:var(--bone);font-family:'JetBrains Mono';font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 16px;border-radius:999px}
+
+/* invest */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:52px;align-items:start}
+@media(max-width:900px){.inv{grid-template-columns:1fr;gap:40px}}
+.amt{font-family:'Archivo';font-weight:900;font-size:clamp(60px,9vw,104px);line-height:1}
+input[type=range]{width:100%;margin:26px 0 8px;accent-color:var(--red);height:28px}
+.ticks{display:flex;justify-content:space-between;color:var(--grey);font-size:14px;font-family:'JetBrains Mono'}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.quick button,.scen button{font:inherit;font-size:15px;background:transparent;color:var(--bone);border:1px solid var(--rule-dark);padding:10px 16px;border-radius:999px;cursor:pointer}
+.quick button[aria-pressed=true],.scen button[aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone)}
+.panel{border:1px solid var(--rule-dark);padding:30px}
+.panel .row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule-dark)}
+.panel .row:last-child{border-bottom:0}
+.panel .row span:first-child{color:var(--grey)}
+.panel .row span:last-child{text-align:right;font-weight:600}
+.tiername{font-family:'Archivo';font-weight:900;font-size:36px;color:var(--red);margin-bottom:6px}
+.note{color:var(--grey);font-size:14px;margin-top:16px}
+
+/* escrow */
+.tl{margin-top:52px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+@media(max-width:900px){.tl{grid-template-columns:1fr}}
+.ms{padding:24px 20px 24px 0;border-top:4px solid var(--rule-light);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+.ms.on{border-top-color:var(--red-deep)}
+.ms .p{font-family:'Archivo';font-weight:900;font-size:34px}
+.ms h3{font-size:19px;margin-top:4px}
+.ms p{color:var(--muted);font-size:15px;margin-top:8px}
+.escrowbox{margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+@media(max-width:700px){.escrowbox{grid-template-columns:1fr}}
+.eb{border-top:2px solid var(--black);padding-top:18px}
+.eb .l{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.eb .v{font-family:'Archivo';font-weight:900;font-size:40px;margin-top:6px}
+.breakup{margin-top:36px;background:var(--black);color:var(--bone);padding:26px 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.breakup p{color:var(--grey)}
+.breakup b{color:var(--bone)}
+
+/* waterfall */
+.scen{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.wf{margin-top:40px;display:grid;gap:14px}
+.wfr{display:grid;grid-template-columns:240px 1fr 150px;gap:20px;align-items:center}
+@media(max-width:700px){.wfr{grid-template-columns:1fr 110px}.wfr .track{grid-column:1/-1;order:3}}
+.wfr .lab{font-weight:600}
+.wfr .lab small{display:block;color:var(--grey);font-weight:400;font-size:14px}
+.track{height:34px;background:#1c1b19;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;width:0;transition:width .6s ease}
+.track i.a{background:var(--grey)}
+.track i.b{background:var(--red)}
+.track i.c{background:var(--bone)}
+.wfr .num{text-align:right;font-family:'JetBrains Mono';font-size:17px}
+.you{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:700px){.you{grid-template-columns:1fr}}
+.yc{border-top:2px solid var(--rule-dark);padding-top:18px}
+.yc .l{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey)}
+.yc .v{font-family:'Archivo';font-weight:900;font-size:44px;margin-top:6px}
+.yc .v.red{color:var(--red)}
+
+/* updates */
+.feed{margin-top:48px;display:grid;gap:0;max-width:860px}
+.post{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--rule-light)}
+.post .d{font-family:'JetBrains Mono';font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;padding-top:4px}
+.post h3{font-size:21px}
+.post p{color:var(--muted);margin-top:6px;font-size:16px}
+.cta{text-align:center;padding:110px 0}
+.cta h2{margin-bottom:28px}
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Illustrative example.</b> The film, figures and results below are hypothetical. Not an offering, and not a projection.</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Maru Studio home"><div class="dot"></div><span>MARU</span></a>
+    <div class="links">
+      <a href="./">Home</a>
+      <a href="#invest">Try it</a>
+      <a href="#payout">Payouts</a>
+      <a class="btn sm" href="./#join">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="mono k">An example deal</p>
+    <h1>Follow one film<br>from $500 to<br>the premiere.</h1>
+    <p class="lede">Here's how a deal on Maru works, start to finish, using a made-up Texas feature. Change the numbers as you go.</p>
+    <div class="chap">
+      <a href="#film">1 · The film</a><a href="#uw">2 · Underwriting</a><a href="#invest">3 · You invest</a><a href="#escrow">4 · Escrow</a><a href="#payout">5 · Getting paid</a><a href="#updates">6 · Along the way</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1 film -->
+<section id="film" class="bone" style="background:var(--bone)">
+  <div class="wrap">
+    <p class="stepno">STEP 01 · THE FILM PAGE</p>
+    <h2>Every film gets its own page.</h2>
+    <p class="sub">Before anyone invests, fans see the trailer, the team, the full budget and the exact terms.</p>
+  </div>
+</section>
+<section style="padding-top:0;background:var(--bone);color:var(--black)">
+  <div class="wrap">
+    <div class="film" style="margin-top:0">
+      <div class="poster" style="color:var(--bone)">
+        <p class="pt">Midnight<br>at the<br>Majestic</p>
+        <p class="ps">Example title · Feature · Texas</p>
+      </div>
+      <div>
+        <span class="tag" style="color:var(--muted);border-color:var(--rule-light)">Feature film</span><span class="tag" style="color:var(--muted);border-color:var(--rule-light)">Drama</span><span class="tag" style="color:var(--muted);border-color:var(--rule-light)">Shoots in Dallas</span><span class="tag" style="color:var(--muted);border-color:var(--rule-light)">Produced with SOMA Studios</span>
+        <p class="log">The last night of a 1920s Dallas movie palace, told by the projectionist who's kept it running for forty years.</p>
+        <div class="kv" style="border-color:var(--rule-light)">
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Total budget</p><p class="v">$3.0M</p></div>
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Raised on Maru</p><p class="v">$2.5M</p></div>
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Texas incentive</p><p class="v">$0.5M</p></div>
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Minimum</p><p class="v">$500</p></div>
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Investors paid back</p><p class="v">120%</p></div>
+          <div style="border-color:var(--rule-light)"><p class="l" style="color:var(--muted)">Then profits</p><p class="v">50 / 50</p></div>
+        </div>
+        <div class="bar" style="background:var(--rule-light)"><i style="background:var(--red-deep)"></i></div>
+        <div class="barl" style="color:var(--muted)"><span>$1.6M committed of $2.5M</span><span>1,840 fans · 12 days left</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 underwriting -->
+<section id="uw" class="bone" style="border-top:1px solid var(--rule-light)">
+  <div class="wrap">
+    <p class="stepno">STEP 02 · UNDERWRITING</p>
+    <h2>Vetted before it's listed.</h2>
+    <p class="sub">Maru's team scores every project on five areas. Most projects that apply don't make it to the platform.</p>
+    <div class="uw">
+      <div class="uwc"><p class="s">8.5<small>/10</small></p><h3>Script</h3><p>Coverage from two independent readers. Strong lead role for casting.</p></div>
+      <div class="uwc"><p class="s">10<small>/10</small></p><h3>Rights</h3><p>Chain of title clear. Story rights owned outright.</p></div>
+      <div class="uwc"><p class="s">8<small>/10</small></p><h3>Budget</h3><p>Line-item review with a 10% contingency built in.</p></div>
+      <div class="uwc"><p class="s">7.5<small>/10</small></p><h3>Market</h3><p>Ten comparable indie dramas and a sales agent's estimates.</p></div>
+      <div class="uwc"><p class="s">9<small>/10</small></p><h3>Incentive</h3><p>Qualifies for the Texas film incentive, paid after the shoot.</p></div>
+    </div>
+    <div class="verdict"><span class="pill">Approved for listing</span><span style="color:var(--muted)">Full underwriting memo posted on the film page.</span></div>
+  </div>
+</section>
+
+<!-- 3 invest -->
+<section id="invest">
+  <div class="wrap">
+    <p class="stepno">STEP 03 · YOU INVEST</p>
+    <h2>Pick an amount. See what you get.</h2>
+    <p class="sub">Drag the slider. Your screen credit, premiere perks and share of the film update as you go.</p>
+    <div class="inv">
+      <div>
+        <p class="mono" style="color:var(--grey)">Your investment</p>
+        <p class="amt" id="amt">$1,000</p>
+        <input type="range" id="rng" min="0" max="100" step="1" value="12" aria-label="Investment amount">
+        <div class="ticks"><span>$500</span><span>$50,000</span></div>
+        <div class="quick" id="quick">
+          <button data-v="500">$500</button><button data-v="1000" aria-pressed="true">$1,000</button><button data-v="2500">$2,500</button><button data-v="10000">$10,000</button><button data-v="25000">$25,000</button><button data-v="50000">$50,000</button>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="tiername" id="tier">Extra</p>
+        <div class="row"><span>Screen credit</span><span id="credit">End credits</span></div>
+        <div class="row"><span>Premiere</span><span id="prem">1 ticket or virtual premiere</span></div>
+        <div class="row"><span>Themed gift</span><span id="gift">Poster or pin</span></div>
+        <div class="row"><span>Your share of the investor pool</span><span id="share">0.04%</span></div>
+        <div class="row"><span>Paid back first, up to</span><span id="cap">$1,200</span></div>
+        <p class="note">Non-accredited investors have annual limits on how much they can invest. You'd see yours before you confirm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 escrow -->
+<section id="escrow" class="bone">
+  <div class="wrap">
+    <p class="stepno">STEP 04 · ESCROW</p>
+    <h2>Your money waits until the film is real.</h2>
+    <p class="sub">Every dollar sits with an independent escrow agent. Tap each milestone to see when money is released.</p>
+    <div class="tl" id="tl">
+      <button class="ms on" data-i="0"><p class="p">0%</p><h3>Raise closes</h3><p>Money held in escrow. Nothing released yet.</p></button>
+      <button class="ms" data-i="1"><p class="p">30%</p><h3>Pre-production</h3><p>Cast, crew and locations locked. First release.</p></button>
+      <button class="ms" data-i="2"><p class="p">40%</p><h3>Cameras roll</h3><p>Principal photography starts in Dallas.</p></button>
+      <button class="ms" data-i="3"><p class="p">20%</p><h3>Wrap</h3><p>Shoot complete. Editing begins.</p></button>
+      <button class="ms" data-i="4"><p class="p">10%</p><h3>Delivery</h3><p>Finished film delivered to distributors.</p></button>
+    </div>
+    <div class="escrowbox">
+      <div class="eb"><p class="l">Released to production</p><p class="v" id="rel">$0</p></div>
+      <div class="eb"><p class="l">Still in escrow</p><p class="v" id="held">$2.5M</p></div>
+      <div class="eb"><p class="l">Your money released</p><p class="v" id="yrel">$0</p></div>
+    </div>
+    <div class="breakup"><p><b>If the film falls apart</b> at this stage, the money still in escrow goes back to investors.</p><p class="mono" style="color:var(--bone)" id="back">You'd get back $1,000</p></div>
+  </div>
+</section>
+
+<!-- 5 payout -->
+<section id="payout">
+  <div class="wrap">
+    <p class="stepno">STEP 05 · GETTING PAID</p>
+    <h2>Paid back first. Then profits.</h2>
+    <p class="sub">Everything the film earns goes into an independent collection account. Pick a result to see where the money goes and what your investment returns.</p>
+    <div class="scen" id="scen">
+      <button data-r="0">Never sells</button>
+      <button data-r="1500000">Disappoints · $1.5M</button>
+      <button data-r="4000000" aria-pressed="true">Solid · $4M</button>
+      <button data-r="8000000">Breakout · $8M</button>
+    </div>
+    <div class="wf">
+      <div class="wfr"><p class="lab">Film earns<small>after distribution fees and costs</small></p><div class="track"><i class="a" id="w1"></i></div><p class="num" id="n1">$4.0M</p></div>
+      <div class="wfr"><p class="lab">Investors paid back<small>100% of earnings until 120% is repaid</small></p><div class="track"><i class="b" id="w2"></i></div><p class="num" id="n2">$3.0M</p></div>
+      <div class="wfr"><p class="lab">Investors' profit share<small>50% of everything after that</small></p><div class="track"><i class="c" id="w3"></i></div><p class="num" id="n3">$0.5M</p></div>
+      <div class="wfr"><p class="lab">Production's profit share<small>the other 50%</small></p><div class="track"><i class="a" id="w4"></i></div><p class="num" id="n4">$0.5M</p></div>
+    </div>
+    <div class="you">
+      <div class="yc"><p class="l">You put in</p><p class="v" id="y1">$1,000</p></div>
+      <div class="yc"><p class="l">You get back</p><p class="v red" id="y2">$1,400</p></div>
+      <div class="yc"><p class="l">Multiple</p><p class="v" id="y3">1.4x</p></div>
+    </div>
+    <p class="note" style="max-width:820px">Simplified for illustration. Real agreements define gross versus net receipts, fees, timing and audit rights, and payments can take years. Many independent films lose money, and you could lose your whole investment.</p>
+  </div>
+</section>
+
+<!-- 6 updates -->
+<section id="updates" class="bone">
+  <div class="wrap">
+    <p class="stepno">STEP 06 · ALONG THE WAY</p>
+    <h2>You're part of the production.</h2>
+    <p class="sub">Investors get updates from set, invitations, and a look at how the film is doing after release.</p>
+    <div class="feed">
+      <div class="post"><p class="d">Month 1</p><div><h3>Casting announced</h3><p>Lead role cast. Investors see the audition tape first.</p></div></div>
+      <div class="post"><p class="d">Month 3</p><div><h3>Cameras roll in Dallas</h3><p>Daily set diary, plus a lottery for investor set visits.</p></div></div>
+      <div class="post"><p class="d">Month 9</p><div><h3>Festival premiere</h3><p>Ticket holders walk the carpet. Everyone else streams the Q&amp;A.</p></div></div>
+      <div class="post"><p class="d">Month 12+</p><div><h3>Quarterly statements</h3><p>What the film earned, where it went, and what was paid out.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Want first look at the real thing?</h2>
+    <a class="btn" href="./#join">Join the waitlist</a>
+  </div>
+</div>
+
+<div class="legal">
+  <div class="wrap">
+    <p>This page describes a hypothetical film to show how the Maru platform is designed to work. The title, budget, scores, commitments, results and payouts are illustrative only. They are not a projection of any actual film's performance. Maru Studio is not currently offering securities, and this page is not an offer to sell or a solicitation of an offer to buy any security. No money or other consideration is being solicited, and if sent in response, will not be accepted. No offer to buy securities can be accepted and no part of the purchase price can be received until an offering statement is qualified or an offering is otherwise made in compliance with applicable law. An indication of interest involves no obligation or commitment of any kind.</p>
+    <p>Investing in films and series is speculative and involves a high degree of risk, including the loss of your entire investment.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-light.svg" alt="Maru Studio">
+    <p class="mono">Dallas, Texas · <a href="mailto:bbridges@marustudios.com">bbridges@marustudios.com</a></p>
+  </div>
+</footer>
+
+<script>
+const RAISE = 2500000, CAP = 1.2, SPLIT = 0.5;
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmtM = n => n >= 1e6 ? '$' + (n/1e6).toFixed(n % 1e6 === 0 ? 1 : 1) + 'M' : (n >= 1e3 ? '$' + Math.round(n/1e3) + 'K' : fmt(n));
+const TIERS = [
+  [50000,'Executive Producer','Executive Producer credit','4 tickets, set visit, after-party','Signed script or prop'],
+  [25000,'Co-Producer','Co-Producer credit','4 tickets and a set visit',"Collector's piece"],
+  [10000,'Associate Producer','Associate Producer credit','2 tickets and the after-party','Limited edition'],
+  [2500,'Special Thanks','Special Thanks credit','2 tickets','Signed poster'],
+  [500,'Extra','End credits','1 ticket or virtual premiere','Poster or pin']
+];
+let amount = 1000, receipts = 4000000, stage = 0;
+
+// slider maps 0..100 to $500..$50,000 on a log scale, snapped
+const rng = document.getElementById('rng');
+const toAmt = p => { const v = 500 * Math.pow(100, p/100); const s = v < 2500 ? 100 : v < 10000 ? 500 : 1000; return Math.min(50000, Math.max(500, Math.round(v/s)*s)); };
+const toPos = a => Math.round(100 * Math.log(a/500) / Math.log(100));
+
+function setAmount(a){
+  amount = a;
+  document.getElementById('amt').textContent = fmt(a);
+  const t = TIERS.find(t => a >= t[0]);
+  document.getElementById('tier').textContent = t[1];
+  document.getElementById('credit').textContent = t[2];
+  document.getElementById('prem').textContent = t[3];
+  document.getElementById('gift').textContent = t[4];
+  const pct = a / RAISE * 100;
+  document.getElementById('share').textContent = (pct < 0.1 ? pct.toFixed(3) : pct.toFixed(2)) + '%';
+  document.getElementById('cap').textContent = fmt(a * CAP);
+  document.querySelectorAll('#quick button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === a));
+  renderEscrow(); renderPayout();
+}
+rng.addEventListener('input', () => setAmount(toAmt(+rng.value)));
+document.querySelectorAll('#quick button').forEach(b => b.addEventListener('click', () => { rng.value = toPos(+b.dataset.v); setAmount(+b.dataset.v); }));
+
+// escrow
+const REL = [0, .30, .70, .90, 1.0];
+document.querySelectorAll('.ms').forEach(m => m.addEventListener('click', () => { stage = +m.dataset.i; renderEscrow(); }));
+function renderEscrow(){
+  document.querySelectorAll('.ms').forEach((m,i) => m.classList.toggle('on', i <= stage));
+  const r = REL[stage];
+  document.getElementById('rel').textContent = fmtM(RAISE * r);
+  document.getElementById('held').textContent = fmtM(RAISE * (1 - r));
+  document.getElementById('yrel').textContent = fmt(amount * r);
+  const back = amount * (1 - r);
+  document.getElementById('back').textContent = stage === 4 ? 'Film delivered: payouts come from earnings' : 'You’d get back ' + fmt(back);
+}
+
+// payout
+document.querySelectorAll('#scen button').forEach(b => b.addEventListener('click', () => {
+  receipts = +b.dataset.r;
+  document.querySelectorAll('#scen button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderPayout();
+}));
+function renderPayout(){
+  const recoup = Math.min(receipts, RAISE * CAP);
+  const over = Math.max(0, receipts - RAISE * CAP);
+  const invP = over * SPLIT, prodP = over - invP;
+  const max = 8000000;
+  const w = (id, v) => document.getElementById(id).style.width = (v / max * 100) + '%';
+  w('w1', receipts); w('w2', recoup); w('w3', invP); w('w4', prodP);
+  document.getElementById('n1').textContent = receipts ? fmtM(receipts) : '$0';
+  document.getElementById('n2').textContent = recoup ? fmtM(recoup) : '$0';
+  document.getElementById('n3').textContent = invP ? fmtM(invP) : '$0';
+  document.getElementById('n4').textContent = prodP ? fmtM(prodP) : '$0';
+  const mine = (recoup + invP) * amount / RAISE;
+  document.getElementById('y1').textContent = fmt(amount);
+  document.getElementById('y2').textContent = fmt(mine);
+  document.getElementById('y3').textContent = (mine / amount).toFixed(2).replace(/\.?0+$/, '') + 'x';
+}
+setAmount(1000);
+</script>
+</body>
+</html>

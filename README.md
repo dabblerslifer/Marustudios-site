@@ -11,7 +11,7 @@ A single-page site (no build step) for Maru Studio's fan waitlist. Host it free 
 GitHub Pages can't store form entries, so the form posts to Formspree (free up to 50 sign-ups a month; paid plans go higher).
 1. Create a free account at formspree.io and make a new form.
 2. Copy the form's endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
-3. In `index.html`, paste it into `const FORM_ENDPOINT = "";` near the bottom.
+3. In `index.html`, it is set in `const FORM_ENDPOINT` near the bottom (currently connected).
 4. Entries arrive by email and can be exported to CSV, or connected to Google Sheets or Mailchimp.
 
 Until the endpoint is set, the form asks people to email bbridges@marustudios.com.

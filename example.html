@@ -261,6 +261,7 @@ input[type=range]{width:100%;margin:26px 0 8px;accent-color:var(--red);height:28
       <button data-r="1500000">Disappoints · $1.5M</button>
       <button data-r="4000000" aria-pressed="true">Solid · $4M</button>
       <button data-r="8000000">Breakout · $8M</button>
+      <button data-r="15000000">Fan obsession · $15M</button>
     </div>
     <div class="wf">
       <div class="wfr"><p class="lab">Film earns<small>after distribution fees and costs</small></p><div class="track"><i class="a" id="w1"></i></div><p class="num" id="n1">$4.0M</p></div>
@@ -371,7 +372,7 @@ function renderPayout(){
   const recoup = Math.min(receipts, RAISE * CAP);
   const over = Math.max(0, receipts - RAISE * CAP);
   const invP = over * SPLIT, prodP = over - invP;
-  const max = 8000000;
+  const max = 15000000;
   const w = (id, v) => document.getElementById(id).style.width = (v / max * 100) + '%';
   w('w1', receipts); w('w2', recoup); w('w3', invP); w('w4', prodP);
   document.getElementById('n1').textContent = receipts ? fmtM(receipts) : '$0';

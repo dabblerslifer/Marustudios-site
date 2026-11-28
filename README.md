@@ -1,0 +1,26 @@
+# Maru Studio: fan waitlist site
+
+A single-page site (no build step) for Maru Studio's fan waitlist. Host it free on GitHub Pages.
+
+## Go live on GitHub Pages
+1. Push these files to the repo's `main` branch.
+2. In the repo, go to Settings › Pages. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`.
+3. The site is live at `https://<account>.github.io/<repo>/` within a minute or two.
+
+## Turn on the sign-up form
+GitHub Pages can't store form entries, so the form posts to Formspree (free up to 50 sign-ups a month; paid plans go higher).
+1. Create a free account at formspree.io and make a new form.
+2. Copy the form's endpoint, which looks like `https://formspree.io/f/abcdwxyz`.
+3. In `index.html`, paste it into `const FORM_ENDPOINT = "";` near the bottom.
+4. Entries arrive by email and can be exported to CSV, or connected to Google Sheets or Mailchimp.
+
+Until the endpoint is set, the form asks people to email bbridges@marustudios.com.
+
+## Custom domain
+To serve it at `marustudios.com`, add the domain under Settings › Pages, then point the domain's DNS at GitHub Pages (four A records, or a CNAME for `www`). Tick "Enforce HTTPS" once it verifies.
+
+## Referral tracking
+Share links can add `?ref=name`. The value is saved with each sign-up, so you can see who referred whom.
+
+## Before launch
+Have securities counsel review the copy and the legal notice at the bottom of the page before the site goes public.

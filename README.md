@@ -12,6 +12,7 @@ A single-page site (no build step) for Maru Studio's fan waitlist. Host it free 
 - `example.html`: an interactive walkthrough of a hypothetical deal
 - `learn.html`: a plain-English guide to film finance
 - `faq.html`: frequently asked questions
+- `apply.html`: filmmaker due diligence application (posts to Formspree; file uploads need a paid Formspree plan)
 - `site.css`: shared styles
 
 ## Turn on the sign-up form

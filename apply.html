@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Submit a project · Maru Studio due diligence</title>
+<meta name="description" content="Apply to raise on Maru. Our due diligence application covers your team, track record, project, financing, rights and background.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{padding:90px 0 56px}
+.hero h1{font-size:clamp(48px,8vw,100px)}
+.hero .lede{font-size:clamp(19px,2.2vw,23px);color:var(--grey);max-width:720px;margin-top:22px}
+.what{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+@media(max-width:900px){.what{grid-template-columns:1fr 1fr}}
+.what div{border-top:2px solid var(--rule-dark);padding-top:16px}
+.what b{display:block;font-family:'Archivo';font-weight:800;font-size:19px}
+.what span{color:var(--grey);font-size:15px}
+
+.app{background:var(--bone);color:var(--black);padding:64px 0 110px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:960px){.layout{grid-template-columns:1fr;gap:28px}}
+.layout>aside{position:sticky;top:96px}
+@media(max-width:960px){.layout>aside{position:static}}
+.steps-nav{display:grid;gap:2px}
+@media(max-width:960px){.steps-nav{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:8px;padding-bottom:6px}}
+.steps-nav button{font:inherit;text-align:left;background:none;border:0;border-left:3px solid var(--rule-light);padding:10px 14px;cursor:pointer;color:var(--muted);font-size:16px}
+.steps-nav button .sn{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1px;display:block;color:var(--muted)}
+.steps-nav button[aria-current=step]{border-left-color:var(--red-deep);color:var(--black);font-weight:600}
+.steps-nav button.done .sn::after{content:" ✓";color:#1d6b3a}
+@media(max-width:960px){.steps-nav button{border-left:0;border-bottom:3px solid var(--rule-light);white-space:nowrap}.steps-nav button[aria-current=step]{border-bottom-color:var(--red-deep)}}
+.savebar{margin-top:18px;font-size:14px;color:var(--muted)}
+@media(max-width:960px){.savebar{display:none}}
+
+fieldset{border:0;margin:0;padding:0;display:none}
+fieldset.on{display:block}
+legend{padding:0;margin:0 0 6px}
+legend .k2{font-family:'JetBrains Mono';font-size:13px;letter-spacing:2px;color:var(--red-deep);text-transform:uppercase;display:block;margin-bottom:12px}
+legend h2{font-size:clamp(34px,4.5vw,52px)}
+.intro{color:var(--muted);font-size:18px;max-width:720px;margin:14px 0 34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+.full{grid-column:1/-1}
+@media(max-width:700px){.grid,.grid.three{grid-template-columns:1fr}}
+.f label{display:block;font-size:15px;color:var(--black);font-weight:600;margin-bottom:6px}
+.f label .opt{font-weight:400;color:var(--muted)}
+.f label .req{color:var(--red-deep)}
+.f .hint{font-size:14px;color:var(--muted);margin-top:5px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid var(--rule-light);background:#fff;color:var(--black);border-radius:2px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red-deep);outline-offset:1px;border-color:var(--red-deep)}
+.invalid{border-color:var(--red-deep)!important;background:#fff6f4}
+.sub{font-family:'Archivo';font-weight:800;font-size:24px;margin:40px 0 16px;padding-top:24px;border-top:1px solid var(--rule-light)}
+.sub:first-of-type{margin-top:8px}
+
+.card{background:#fff;border:1px solid var(--rule-light);padding:26px;margin-bottom:22px}
+.card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:16px}
+.card-h h3{font-size:22px}
+.rm{font:inherit;font-size:14px;background:none;border:0;color:var(--red-deep);cursor:pointer;text-decoration:underline}
+.add{font:inherit;font-size:16px;font-weight:600;background:none;border:2px dashed var(--rule-light);padding:16px 22px;width:100%;cursor:pointer;color:var(--black)}
+.add:hover{border-color:var(--black)}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border-top:2px solid var(--black)}
+@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}}
+.calc div{padding:14px 12px 4px 0}
+.calc .l{font-family:'JetBrains Mono';font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.calc .v{font-family:'Archivo';font-weight:900;font-size:28px;margin-top:4px}
+.good{color:#1d6b3a}.bad{color:var(--red-deep)}
+
+.yn{display:grid;gap:0}
+.ynq{display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--rule-light)}
+.ynq:last-child{border-bottom:1px solid var(--rule-light)}
+@media(max-width:700px){.ynq{grid-template-columns:1fr}}
+.ynq p{font-size:16px}
+.seg{display:flex;border:1px solid var(--rule-light);background:#fff}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1;text-align:center;padding:10px;cursor:pointer;font-size:15px;margin:0;font-weight:500}
+.seg input:checked+label{background:var(--black);color:var(--bone)}
+.seg input:focus-visible+label{outline:2px solid var(--red-deep)}
+.explain{display:none;grid-column:1/-1}
+.explain.show{display:block}
+
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--black);margin:8px 0 30px}
+@media(max-width:700px){.score{grid-template-columns:1fr 1fr}}
+.score div{padding:18px 14px 6px 0}
+.score .l{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.score .v{font-family:'Archivo';font-weight:900;font-size:40px;margin-top:6px}
+.review{background:#fff;border:1px solid var(--rule-light);padding:24px;max-height:420px;overflow:auto;font-size:15px}
+.review h4{font-family:'Archivo';font-size:17px;margin:16px 0 6px}
+.review h4:first-child{margin-top:0}
+.review dl{display:grid;grid-template-columns:220px 1fr;gap:4px 16px;margin:0}
+.review dt{color:var(--muted)}
+.review dd{margin:0;white-space:pre-wrap}
+@media(max-width:700px){.review dl{grid-template-columns:1fr}}
+.certs{display:grid;gap:14px;margin-top:28px}
+.cert{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.cert input{width:22px;height:22px;flex:none;margin-top:2px}
+
+.navrow{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:28px;border-top:1px solid var(--rule-light);flex-wrap:wrap}
+.btn2{font:inherit;font-size:17px;font-weight:600;background:transparent;border:1px solid var(--black);color:var(--black);padding:14px 24px;cursor:pointer;border-radius:2px}
+.app .btn{background:var(--red-deep);color:var(--bone)!important;border:0}
+.app .btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--red-deep);font-size:16px;margin-top:14px;min-height:22px}
+.done{display:none;padding:40px 0}
+.done h2{font-size:clamp(36px,5vw,60px)}
+.done p{color:var(--muted);font-size:19px;margin-top:16px;max-width:620px}
+.hp{position:absolute;left:-9999px}
+input[type=file]{padding:11px;background:#fff;font-size:15px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Maru Studio home"><div class="dot"></div><span>MARU</span></a>
+    <div class="links">
+      <a href="example.html">Offerings</a>
+      <a href="learn.html">Learn</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn sm" href="./#join">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="mono k">For filmmakers · Due diligence</p>
+    <h1>Submit your<br>project.</h1>
+    <p class="lede">Every film on Maru is underwritten before it's listed. This application is the first step. It takes about 30–45 minutes, saves as you go on this device, and everything you share stays confidential.</p>
+    <div class="what">
+      <div><b>Your team</b><span>Director, producers and key creatives</span></div>
+      <div><b>Track record</b><span>Past films: cost, schedule, revenue and returns</span></div>
+      <div><b>The project</b><span>Script, cast, budget, financing and rights</span></div>
+      <div><b>Background</b><span>Legal, regulatory and reference checks</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="app">
+  <div class="wrap">
+    <div class="layout">
+      <aside>
+        <div class="steps-nav" id="stepsNav" role="tablist" aria-label="Application sections"></div>
+        <p class="savebar" id="savebar">Progress saves automatically on this device.</p>
+      </aside>
+
+      <div>
+        <form id="dd" novalidate>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <!-- 1 -->
+          <fieldset data-title="Company and contact">
+            <legend><span class="k2">Section 1 of 9</span><h2>Company and contact</h2></legend>
+            <p class="intro">Who's applying and how to reach you.</p>
+            <div class="grid">
+              <div class="f"><label>Your full name <span class="req">*</span></label><input name="contact_name" required autocomplete="name"></div>
+              <div class="f"><label>Your role on the project <span class="req">*</span></label><input name="contact_role" required placeholder="e.g. Producer"></div>
+              <div class="f"><label>Email <span class="req">*</span></label><input name="contact_email" type="email" required autocomplete="email"></div>
+              <div class="f"><label>Phone <span class="req">*</span></label><input name="contact_phone" type="tel" required autocomplete="tel"></div>
+              <div class="f"><label>Production company <span class="req">*</span></label><input name="company_name" required></div>
+              <div class="f"><label>Entity type <span class="opt">(optional)</span></label><select name="company_entity"><option value="">Choose</option><option>LLC</option><option>Corporation</option><option>Partnership</option><option>Sole proprietor</option><option>Not yet formed</option></select></div>
+              <div class="f"><label>State of formation <span class="opt">(optional)</span></label><input name="company_state"></div>
+              <div class="f"><label>Year founded <span class="opt">(optional)</span></label><input name="company_year" inputmode="numeric" maxlength="4"></div>
+              <div class="f"><label>City and state <span class="req">*</span></label><input name="company_location" required></div>
+              <div class="f"><label>Website or IMDbPro page <span class="opt">(optional)</span></label><input name="company_web" type="url" placeholder="https://"></div>
+              <div class="f full"><label>How did you hear about Maru? <span class="opt">(optional)</span></label><input name="referral"></div>
+            </div>
+          </fieldset>
+
+          <!-- 2 -->
+          <fieldset data-title="Key team">
+            <legend><span class="k2">Section 2 of 9</span><h2>Key team</h2></legend>
+            <p class="intro">Add everyone in a key role: director, producers, writer, line producer or UPM, and anyone putting in money. Add at least the director and lead producer.</p>
+            <div id="people"></div>
+            <button type="button" class="add" data-add="person">+ Add a team member</button>
+          </fieldset>
+
+          <!-- 3 -->
+          <fieldset data-title="Track record">
+            <legend><span class="k2">Section 3 of 9</span><h2>Track record</h2></legend>
+            <p class="intro">List the team's past films and series, most recent first, including ones that didn't go well. We compare planned and actual cost and schedule, and what investors got back. Approximate figures are fine; say so in the notes.</p>
+            <div id="projects"></div>
+            <button type="button" class="add" data-add="project">+ Add a past project</button>
+          </fieldset>
+
+          <!-- 4 -->
+          <fieldset data-title="The project">
+            <legend><span class="k2">Section 4 of 9</span><h2>The project</h2></legend>
+            <p class="intro">The film or series you want to raise for.</p>
+            <div class="grid">
+              <div class="f"><label>Working title <span class="req">*</span></label><input name="proj_title" required></div>
+              <div class="f"><label>Format <span class="req">*</span></label><select name="proj_format" required><option value="">Choose</option><option>Feature film</option><option>Limited series</option><option>Series (season)</option><option>Documentary feature</option><option>Docuseries</option><option>Short</option></select></div>
+              <div class="f"><label>Genre <span class="req">*</span></label><input name="proj_genre" required></div>
+              <div class="f"><label>Target rating <span class="opt">(optional)</span></label><select name="proj_rating"><option value="">Choose</option><option>G</option><option>PG</option><option>PG-13</option><option>R</option><option>TV-MA</option><option>Unrated</option></select></div>
+              <div class="f full"><label>Logline <span class="req">*</span></label><input name="proj_logline" required maxlength="300"><p class="hint">One or two sentences.</p></div>
+              <div class="f full"><label>Synopsis <span class="req">*</span></label><textarea name="proj_synopsis" required></textarea></div>
+              <div class="f"><label>Stage <span class="req">*</span></label><select name="proj_stage" required><option value="">Choose</option><option>Script in development</option><option>Script locked, packaging</option><option>Financing</option><option>Pre-production</option><option>In production</option><option>Post-production</option></select></div>
+              <div class="f"><label>Script draft and date <span class="opt">(optional)</span></label><input name="proj_draft" placeholder="e.g. 4th draft, Oct 2026"></div>
+              <div class="f"><label>Shooting locations <span class="req">*</span></label><input name="proj_locations" required></div>
+              <div class="f"><label>Planned shoot days <span class="req">*</span></label><input name="proj_shoot_days" type="number" min="1" required></div>
+              <div class="f"><label>Target start of principal photography <span class="req">*</span></label><input name="proj_start" type="month" required></div>
+              <div class="f"><label>Target delivery <span class="req">*</span></label><input name="proj_delivery" type="month" required></div>
+              <div class="f full"><label>Cast attached or in discussion <span class="opt">(optional)</span></label><textarea name="proj_cast" placeholder="Name, role, status (attached, offer out, in discussion), and whether there's a signed agreement or letter of intent"></textarea></div>
+              <div class="f full"><label>Target audience and why they'll show up <span class="req">*</span></label><textarea name="proj_audience" required></textarea></div>
+              <div class="f full"><label>Comparable titles <span class="req">*</span></label><textarea name="proj_comps" required placeholder="3–5 recent films or series, with budget and performance if known"></textarea></div>
+              <div class="f full"><label>Audience you can bring to a raise <span class="req">*</span></label><textarea name="proj_reach" required placeholder="Social followers, email lists, communities, partners across the team and cast"></textarea></div>
+            </div>
+          </fieldset>
+
+          <!-- 5 -->
+          <fieldset data-title="Budget and financing">
+            <legend><span class="k2">Section 5 of 9</span><h2>Budget and financing</h2></legend>
+            <p class="intro">The full budget and how it gets paid for. The calculations update as you type.</p>
+            <div class="grid">
+              <div class="f"><label>Total budget (USD) <span class="req">*</span></label><input name="fin_budget" inputmode="decimal" required data-money></div>
+              <div class="f"><label>Amount you'd raise on Maru (USD) <span class="req">*</span></label><input name="fin_ask" inputmode="decimal" required data-money></div>
+              <div class="f"><label>Contingency in the budget (%) <span class="req">*</span></label><input name="fin_contingency" type="number" step="0.1" min="0" required></div>
+              <div class="f"><label>Budget prepared by <span class="req">*</span></label><input name="fin_budget_by" required placeholder="Name and role (e.g. line producer)"></div>
+              <div class="f"><label>Above-the-line total (USD) <span class="opt">(optional)</span></label><input name="fin_atl" inputmode="decimal" data-money></div>
+              <div class="f"><label>Below-the-line total (USD) <span class="opt">(optional)</span></label><input name="fin_btl" inputmode="decimal" data-money></div>
+            </div>
+            <h3 class="sub">Other financing</h3>
+            <div class="grid three">
+              <div class="f"><label>Equity committed (USD)</label><input name="fin_equity" inputmode="decimal" data-money></div>
+              <div class="f"><label>Tax incentive estimate (USD)</label><input name="fin_incentive" inputmode="decimal" data-money></div>
+              <div class="f"><label>Presales / MGs (USD)</label><input name="fin_presales" inputmode="decimal" data-money></div>
+              <div class="f"><label>Debt / gap (USD)</label><input name="fin_debt" inputmode="decimal" data-money></div>
+              <div class="f"><label>Deferments (USD)</label><input name="fin_defer" inputmode="decimal" data-money></div>
+              <div class="f"><label>Other (USD)</label><input name="fin_other" inputmode="decimal" data-money></div>
+            </div>
+            <div class="calc" id="finCalc">
+              <div><p class="l">Raise as % of budget</p><p class="v" id="c_askpct">—</p></div>
+              <div><p class="l">Other sources</p><p class="v" id="c_other">—</p></div>
+              <div><p class="l">Total sources</p><p class="v" id="c_sources">—</p></div>
+              <div><p class="l">Gap remaining</p><p class="v" id="c_gap">—</p></div>
+            </div>
+            <div class="grid" style="margin-top:28px">
+              <div class="f full"><label>Details on committed financing <span class="opt">(optional)</span></label><textarea name="fin_details" placeholder="Who, how much, how firm (signed, term sheet, verbal), and any conditions"></textarea></div>
+              <div class="f"><label>Incentive program <span class="opt">(optional)</span></label><input name="fin_incentive_program" placeholder="e.g. Texas Moving Image Industry Incentive"></div>
+              <div class="f"><label>Completion bond <span class="req">*</span></label><select name="fin_bond" required><option value="">Choose</option><option>Yes, in place</option><option>Planned</option><option>No</option></select></div>
+              <div class="f"><label>Sales agent <span class="opt">(optional)</span></label><input name="fin_sales_agent" placeholder="Name and status"></div>
+              <div class="f"><label>Distribution interest <span class="opt">(optional)</span></label><input name="fin_distribution" placeholder="Distributors or platforms, and status"></div>
+              <div class="f full"><label>Proposed investor terms <span class="opt">(optional)</span></label><textarea name="fin_terms" placeholder="Premium on recoupment, profit split, producer fees and any deferred fees"></textarea></div>
+            </div>
+          </fieldset>
+
+          <!-- 6 -->
+          <fieldset data-title="Rights and legal">
+            <legend><span class="k2">Section 6 of 9</span><h2>Rights and legal</h2></legend>
+            <p class="intro">We need a clean chain of title before anything is listed.</p>
+            <div class="grid">
+              <div class="f"><label>Is the story original or based on existing material? <span class="req">*</span></label><select name="rights_source" required><option value="">Choose</option><option>Original screenplay</option><option>Based on a book</option><option>Based on a true story or life rights</option><option>Remake or existing IP</option><option>Other</option></select></div>
+              <div class="f"><label>Who owns the rights today? <span class="req">*</span></label><input name="rights_owner" required></div>
+              <div class="f"><label>Rights held <span class="req">*</span></label><select name="rights_type" required><option value="">Choose</option><option>Owned outright</option><option>Option, active</option><option>Option, expiring within 12 months</option><option>In negotiation</option></select></div>
+              <div class="f"><label>Option expiry date <span class="opt">(if optioned)</span></label><input name="rights_expiry" type="date"></div>
+              <div class="f"><label>Writer agreements signed? <span class="req">*</span></label><select name="rights_writer" required><option value="">Choose</option><option>Yes, all writers</option><option>Partially</option><option>No</option></select></div>
+              <div class="f"><label>Copyright registered? <span class="req">*</span></label><select name="rights_copyright" required><option value="">Choose</option><option>Yes</option><option>WGA registered only</option><option>No</option></select></div>
+              <div class="f"><label>Union status <span class="opt">(optional)</span></label><input name="rights_union" placeholder="SAG-AFTRA, DGA, WGA, IATSE agreements"></div>
+              <div class="f"><label>Production legal counsel <span class="opt">(optional)</span></label><input name="rights_counsel" placeholder="Firm and attorney"></div>
+              <div class="f full"><label>Any liens, disputes or prior claims on the project? <span class="req">*</span></label><textarea name="rights_disputes" required placeholder="Write 'None' if none"></textarea></div>
+            </div>
+          </fieldset>
+
+          <!-- 7 -->
+          <fieldset data-title="Background">
+            <legend><span class="k2">Section 7 of 9</span><h2>Background and compliance</h2></legend>
+            <p class="intro">Answer for the company and every key team member listed. Federal securities rules bar some people from raising money, so these questions are required. A "yes" isn't automatically disqualifying; explain it and we'll review.</p>
+            <div class="yn" id="yn"></div>
+          </fieldset>
+
+          <!-- 8 -->
+          <fieldset data-title="Documents and references">
+            <legend><span class="k2">Section 8 of 9</span><h2>Documents and references</h2></legend>
+            <p class="intro">Share links from Google Drive, Dropbox or similar, set so anyone with the link can view. We'll request anything else after the first review.</p>
+            <div class="grid">
+              <div class="f full"><label>Screenplay or series bible <span class="req">*</span></label><input name="doc_script" type="url" required placeholder="https://"></div>
+              <div class="f"><label>Budget top sheet <span class="req">*</span></label><input name="doc_budget" type="url" required placeholder="https://"></div>
+              <div class="f"><label>Production schedule or stripboard <span class="opt">(optional)</span></label><input name="doc_schedule" type="url" placeholder="https://"></div>
+              <div class="f"><label>Look book or pitch deck <span class="opt">(optional)</span></label><input name="doc_deck" type="url" placeholder="https://"></div>
+              <div class="f"><label>Director's reel or previous work <span class="opt">(optional)</span></label><input name="doc_reel" type="url" placeholder="https://"></div>
+              <div class="f"><label>Chain of title documents <span class="opt">(optional)</span></label><input name="doc_chain" type="url" placeholder="https://"></div>
+              <div class="f"><label>Financing commitments <span class="opt">(optional)</span></label><input name="doc_finance" type="url" placeholder="https://"></div>
+              <div class="f"><label>Statements or reports from past projects <span class="opt">(optional)</span></label><input name="doc_statements" type="url" placeholder="https://"></div>
+              <div class="f"><label>Sales estimates <span class="opt">(optional)</span></label><input name="doc_estimates" type="url" placeholder="https://"></div>
+            </div>
+            <h3 class="sub">Upload files</h3>
+            <p class="intro" style="margin-top:-6px">Attach files directly if you'd rather not share links. PDF, Word, Excel, images or short video clips. Keep each file under 10 MB; for anything larger, use a link above.</p>
+            <div class="grid">
+              <div class="f"><label>Screenplay or series bible <span class="opt">(file)</span></label><input type="file" name="file_script" accept=".pdf,.fdx,.doc,.docx"></div>
+              <div class="f"><label>Budget top sheet or full budget <span class="opt">(file)</span></label><input type="file" name="file_budget" accept=".pdf,.xls,.xlsx,.csv,.mbd"></div>
+              <div class="f"><label>Look book or pitch deck <span class="opt">(file)</span></label><input type="file" name="file_deck" accept=".pdf,.ppt,.pptx,.key,image/*"></div>
+              <div class="f"><label>Past project statements or financials <span class="opt">(files)</span></label><input type="file" name="file_statements" multiple accept=".pdf,.xls,.xlsx,.csv,.doc,.docx"></div>
+              <div class="f full"><label>Anything else <span class="opt">(files)</span></label><input type="file" name="file_other" multiple><p class="hint" id="fileNote">No files attached.</p></div>
+            </div>
+            <h3 class="sub">Links to your work</h3>
+            <div class="grid">
+              <div class="f full"><label>Trailers, films, episodes, press and profiles <span class="opt">(optional)</span></label><textarea name="links_work" placeholder="One link per line, with a short label: e.g. 'Trailer, Night Shift (2024): https://vimeo.com/…' Include passwords for private screeners."></textarea></div>
+            </div>
+            <h3 class="sub">References</h3>
+            <p class="intro" style="margin-top:-6px">Three people who've worked with or invested alongside the team: ideally a past investor, a financier or distributor, and a producer or crew head.</p>
+            <div id="refs"></div>
+          </fieldset>
+
+          <!-- 9 -->
+          <fieldset data-title="Review and submit">
+            <legend><span class="k2">Section 9 of 9</span><h2>Review and submit</h2></legend>
+            <p class="intro">Here's the team's track record as we'll see it, followed by everything you've entered. Go back to any section to make changes.</p>
+            <div class="score">
+              <div><p class="l">Past projects</p><p class="v" id="s_count">0</p></div>
+              <div><p class="l">Avg. budget variance</p><p class="v" id="s_budget">—</p></div>
+              <div><p class="l">Delivered on schedule</p><p class="v" id="s_sched">—</p></div>
+              <div><p class="l">Avg. investor multiple</p><p class="v" id="s_mult">—</p></div>
+            </div>
+            <div class="review" id="review"></div>
+            <div class="certs">
+              <label class="cert"><input type="checkbox" name="cert_accurate" required> <span>I certify that the information in this application is true and complete to the best of my knowledge, and I'll tell Maru promptly if anything changes.</span></label>
+              <label class="cert"><input type="checkbox" name="cert_background" required> <span>I authorize Maru Studio and its service providers to verify this information and run background, credit and regulatory checks on the company and the key team members listed, with each person's consent.</span></label>
+              <label class="cert"><input type="checkbox" name="cert_confidential" required> <span>I understand that submitting this application doesn't commit Maru to list, fund or produce the project.</span></label>
+            </div>
+          </fieldset>
+
+          <div class="navrow" id="navrow">
+            <button type="button" class="btn2" id="back">Back</button>
+            <button type="button" class="btn" id="next">Next</button>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+
+        <div class="done" id="done">
+          <p class="mono" style="color:var(--red-deep);letter-spacing:2px">RECEIVED</p>
+          <h2>Thanks. We have your application.</h2>
+          <p>Our team will review it and get back to you within about two weeks, usually with follow-up questions or a request for more documents. You can reach us any time at <a href="mailto:bbridges@marustudios.com">bbridges@marustudios.com</a>.</p>
+          <p><a class="btn" href="./" style="margin-top:12px">Back to Maru</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<template id="t-person">
+  <div class="card" data-kind="person">
+    <div class="card-h"><h3>Team member <span class="idx"></span></h3><button type="button" class="rm">Remove</button></div>
+    <div class="grid">
+      <div class="f"><label>Full name <span class="req">*</span></label><input data-k="name" required></div>
+      <div class="f"><label>Role on this project <span class="req">*</span></label><select data-k="role" required><option value="">Choose</option><option>Director</option><option>Producer</option><option>Executive producer</option><option>Writer</option><option>Line producer / UPM</option><option>Director of photography</option><option>Editor</option><option>Financier</option><option>Other</option></select></div>
+      <div class="f"><label>Years in the industry <span class="req">*</span></label><input data-k="years" type="number" min="0" required></div>
+      <div class="f"><label>Produced or directed credits <span class="opt">(count)</span></label><input data-k="credits" type="number" min="0"></div>
+      <div class="f"><label>IMDb or website <span class="opt">(optional)</span></label><input data-k="link" type="url" placeholder="https://"></div>
+      <div class="f"><label>Guild memberships <span class="opt">(optional)</span></label><input data-k="guilds" placeholder="DGA, PGA, WGA…"></div>
+      <div class="f full"><label>Short bio and notable work <span class="req">*</span></label><textarea data-k="bio" required></textarea></div>
+      <div class="f full"><label>Notable actors and producers worked with <span class="opt">(optional)</span></label><input data-k="collaborators"></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-project">
+  <div class="card" data-kind="project">
+    <div class="card-h"><h3>Past project <span class="idx"></span></h3><button type="button" class="rm">Remove</button></div>
+    <div class="grid">
+      <div class="f"><label>Title <span class="req">*</span></label><input data-k="title" required></div>
+      <div class="f"><label>Release year <span class="req">*</span></label><input data-k="year" inputmode="numeric" maxlength="4" required></div>
+      <div class="f"><label>Format and genre <span class="req">*</span></label><input data-k="format" required placeholder="e.g. Feature, thriller"></div>
+      <div class="f"><label>Team member(s) and role <span class="req">*</span></label><input data-k="team_role" required placeholder="e.g. Jane Doe, director"></div>
+      <div class="f full"><label>Key cast <span class="opt">(optional)</span></label><input data-k="cast"></div>
+      <div class="f full"><label>Other producers, financiers and studios <span class="opt">(optional)</span></label><input data-k="partners"></div>
+    </div>
+    <h3 class="sub">Cost</h3>
+    <div class="grid three">
+      <div class="f"><label>Approved budget (USD) <span class="req">*</span></label><input data-k="budget" inputmode="decimal" required data-money></div>
+      <div class="f"><label>Final cost (USD) <span class="req">*</span></label><input data-k="cost" inputmode="decimal" required data-money></div>
+      <div class="f"><label>Contingency used (%) <span class="opt">(optional)</span></label><input data-k="cont_used" type="number" step="1" min="0"></div>
+    </div>
+    <h3 class="sub">Schedule</h3>
+    <div class="grid three">
+      <div class="f"><label>Financing closed</label><input data-k="d_financed" type="month"></div>
+      <div class="f"><label>Shoot start</label><input data-k="d_start" type="month"></div>
+      <div class="f"><label>Wrap</label><input data-k="d_wrap" type="month"></div>
+      <div class="f"><label>Planned shoot days <span class="req">*</span></label><input data-k="days_plan" type="number" min="0" required></div>
+      <div class="f"><label>Actual shoot days <span class="req">*</span></label><input data-k="days_actual" type="number" min="0" required></div>
+      <div class="f"><label>Release or premiere</label><input data-k="d_release" type="month"></div>
+      <div class="f"><label>Planned delivery <span class="req">*</span></label><input data-k="deliv_plan" type="month" required></div>
+      <div class="f"><label>Actual delivery <span class="req">*</span></label><input data-k="deliv_actual" type="month" required></div>
+    </div>
+    <h3 class="sub">Revenue and returns</h3>
+    <div class="grid three">
+      <div class="f"><label>Distributor(s) and platforms</label><input data-k="distributor"></div>
+      <div class="f"><label>Gross revenue to date (USD)</label><input data-k="gross" inputmode="decimal" data-money><p class="hint">Box office plus licensing, all territories</p></div>
+      <div class="f"><label>Net to producers to date (USD)</label><input data-k="net" inputmode="decimal" data-money></div>
+      <div class="f"><label>Investor equity raised (USD)</label><input data-k="equity" inputmode="decimal" data-money></div>
+      <div class="f"><label>Paid to investors to date (USD)</label><input data-k="paid" inputmode="decimal" data-money></div>
+      <div class="f"><label>Recoupment status</label><select data-k="recoup"><option value="">Choose</option><option>Fully recouped with profit</option><option>Fully recouped</option><option>Partially recouped</option><option>Not recouped</option><option>Too early to tell</option><option>No outside investors</option></select></div>
+      <div class="f full"><label>Festivals, awards and press <span class="opt">(optional)</span></label><input data-k="festivals"></div>
+      <div class="f full"><label>Notes: overruns, delays, lessons <span class="opt">(optional)</span></label><textarea data-k="notes" placeholder="Explain any variance to budget or schedule, and anything estimated"></textarea></div>
+    </div>
+    <div class="calc">
+      <div><p class="l">Budget variance</p><p class="v" data-c="bv">—</p></div>
+      <div><p class="l">Shoot days vs plan</p><p class="v" data-c="sd">—</p></div>
+      <div><p class="l">Delivery vs plan</p><p class="v" data-c="dv">—</p></div>
+      <div><p class="l">Investor multiple</p><p class="v" data-c="mx">—</p></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-ref">
+  <div class="card" data-kind="ref">
+    <div class="card-h"><h3>Reference <span class="idx"></span></h3></div>
+    <div class="grid">
+      <div class="f"><label>Name <span class="req">*</span></label><input data-k="name" required></div>
+      <div class="f"><label>Relationship <span class="req">*</span></label><select data-k="rel" required><option value="">Choose</option><option>Past investor</option><option>Financier or lender</option><option>Distributor or sales agent</option><option>Producer</option><option>Crew head</option><option>Other</option></select></div>
+      <div class="f"><label>Company <span class="opt">(optional)</span></label><input data-k="company"></div>
+      <div class="f"><label>Project(s) together <span class="opt">(optional)</span></label><input data-k="projects"></div>
+      <div class="f"><label>Email <span class="req">*</span></label><input data-k="email" type="email" required></div>
+      <div class="f"><label>Phone <span class="opt">(optional)</span></label><input data-k="phone" type="tel"></div>
+    </div>
+  </div>
+</template>
+
+<div class="legal">
+  <div class="wrap">
+    <p>Information you submit is used to evaluate your project and is kept confidential, shared only with Maru Studio's team, advisors and verification providers. Submitting an application doesn't create any obligation for Maru Studio to list, fund or produce a project. Maru Studio is not currently offering securities.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-light.svg" alt="Maru Studio">
+    <p class="mono">Dallas, Texas · <a href="mailto:bbridges@marustudios.com">bbridges@marustudios.com</a></p>
+  </div>
+</footer>
+
+<script>
+const FORM_ENDPOINT = "https://formspree.io/f/myewapvz";
+const KEY = 'maru_dd_v1';
+const form = document.getElementById('dd');
+const sets = [...form.querySelectorAll('fieldset')];
+let cur = 0;
+
+const YN = [
+  ['bg_fraud','Has the company or any key team member been convicted of, or pleaded guilty or no contest to, any felony or misdemeanor involving securities, fraud, theft or dishonesty?'],
+  ['bg_orders','Is anyone subject to an order, judgment or decree of any court, or an order of the SEC, FINRA, a state securities regulator or another financial regulator?'],
+  ['bg_sanctions','Has anyone been suspended, expelled or barred by a securities or financial regulator, or been the subject of a stop order?'],
+  ['bg_bankrupt','Has the company, a key team member or any company they controlled filed for bankruptcy in the past 10 years?'],
+  ['bg_litigation','Is there any pending or threatened litigation, arbitration or regulatory action involving the company, a team member or a past project?'],
+  ['bg_investors','Has any past project failed to account to or pay investors as agreed?'],
+  ['bg_unfinished','Has any project the team led been abandoned, taken over by a completion guarantor, or never delivered?'],
+  ['bg_tax','Are there unpaid tax liens or judgments against the company or a key team member?']
+];
+const yn = document.getElementById('yn');
+YN.forEach(([k,q]) => {
+  const d = document.createElement('div'); d.className = 'ynq';
+  d.innerHTML = `<p>${q} <span class="req" style="color:var(--red-deep)">*</span></p>
+  <div class="seg" role="radiogroup"><input type="radio" id="${k}_n" name="${k}" value="No" required><label for="${k}_n">No</label><input type="radio" id="${k}_y" name="${k}" value="Yes"><label for="${k}_y">Yes</label></div>
+  <div class="explain f"><label for="${k}_x">Please explain <span class="req">*</span></label><textarea id="${k}_x" name="${k}_explain"></textarea></div>`;
+  yn.appendChild(d);
+  d.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const show = d.querySelector(`#${k}_y`).checked;
+    const ex = d.querySelector('.explain'); ex.classList.toggle('show', show);
+    ex.querySelector('textarea').required = show;
+  }));
+});
+
+// steps nav
+const nav = document.getElementById('stepsNav');
+sets.forEach((s,i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','tab');
+  b.innerHTML = `<span class="sn">${String(i+1).padStart(2,'0')}</span>${s.dataset.title}`;
+  b.addEventListener('click', () => go(i));
+  nav.appendChild(b);
+});
+
+// repeatables
+const lists = { person: document.getElementById('people'), project: document.getElementById('projects'), ref: document.getElementById('refs') };
+function addCard(kind, data){
+  const node = document.getElementById('t-' + kind).content.firstElementChild.cloneNode(true);
+  if (data) node.querySelectorAll('[data-k]').forEach(el => { if (data[el.dataset.k] != null) el.value = data[el.dataset.k]; });
+  const rm = node.querySelector('.rm');
+  if (rm) rm.addEventListener('click', () => { node.remove(); renumber(); save(); });
+  node.addEventListener('input', () => { if (kind === 'project') calcProject(node); });
+  lists[kind].appendChild(node); renumber();
+  if (kind === 'project') calcProject(node);
+  return node;
+}
+function renumber(){ Object.values(lists).forEach(l => [...l.children].forEach((c,i) => c.querySelector('.idx').textContent = i+1)); }
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { addCard(b.dataset.add); save(); }));
+
+// money helpers
+const num = v => { const n = parseFloat(String(v||'').replace(/[^0-9.\-]/g,'')); return isNaN(n) ? null : n; };
+const usd = n => n == null ? '—' : (Math.abs(n) >= 1e6 ? '$' + (n/1e6).toFixed(2).replace(/\.?0+$/,'') + 'M' : '$' + Math.round(n).toLocaleString('en-US'));
+const monthDiff = (a,b) => { if (!a || !b) return null; const [y1,m1] = a.split('-').map(Number), [y2,m2] = b.split('-').map(Number); return (y2-y1)*12 + (m2-m1); };
+form.addEventListener('blur', e => { if (e.target.matches('[data-money]')) { const n = num(e.target.value); if (n != null) e.target.value = Math.round(n).toLocaleString('en-US'); } }, true);
+
+function projectMetrics(card){
+  const g = k => card.querySelector(`[data-k="${k}"]`).value;
+  const b = num(g('budget')), c = num(g('cost')), dp = num(g('days_plan')), da = num(g('days_actual'));
+  const eq = num(g('equity')), pd = num(g('paid'));
+  return {
+    bv: (b && c != null) ? (c - b) / b : null,
+    sd: (dp != null && da != null) ? da - dp : null,
+    dv: monthDiff(g('deliv_plan'), g('deliv_actual')),
+    mx: (eq && pd != null) ? pd / eq : null
+  };
+}
+function setC(el, text, cls){ el.textContent = text; el.className = 'v' + (cls ? ' ' + cls : ''); }
+function calcProject(card){
+  const m = projectMetrics(card), q = s => card.querySelector(`[data-c="${s}"]`);
+  setC(q('bv'), m.bv == null ? '—' : (m.bv > 0 ? '+' : '') + (m.bv*100).toFixed(1) + '%', m.bv == null ? '' : m.bv > 0.05 ? 'bad' : 'good');
+  setC(q('sd'), m.sd == null ? '—' : (m.sd > 0 ? '+' : '') + m.sd + ' days', m.sd == null ? '' : m.sd > 0 ? 'bad' : 'good');
+  setC(q('dv'), m.dv == null ? '—' : m.dv === 0 ? 'On time' : (m.dv > 0 ? '+' : '') + m.dv + ' mo', m.dv == null ? '' : m.dv > 0 ? 'bad' : 'good');
+  setC(q('mx'), m.mx == null ? '—' : m.mx.toFixed(2) + 'x', m.mx == null ? '' : m.mx >= 1 ? 'good' : 'bad');
+}
+function calcFinance(){
+  const v = n => num(form.elements[n].value);
+  const budget = v('fin_budget'), ask = v('fin_ask');
+  const other = ['fin_equity','fin_incentive','fin_presales','fin_debt','fin_defer','fin_other'].reduce((s,n) => s + (v(n)||0), 0);
+  const sources = (ask||0) + other;
+  document.getElementById('c_askpct').textContent = (budget && ask) ? Math.round(ask/budget*100) + '%' : '—';
+  document.getElementById('c_other').textContent = other ? usd(other) : '—';
+  document.getElementById('c_sources').textContent = sources ? usd(sources) : '—';
+  const gap = budget ? budget - sources : null, g = document.getElementById('c_gap');
+  setC(g, gap == null ? '—' : gap <= 0 ? (gap < 0 ? 'Over ' + usd(-gap) : 'Fully funded') : usd(gap), gap == null ? '' : gap > 0 ? 'bad' : 'good');
+}
+form.addEventListener('input', () => { calcFinance(); save(); });
+
+// files
+const fileInputs = () => [...form.querySelectorAll('input[type=file]')];
+const MAX = 10 * 1024 * 1024;
+function fileSummary(){
+  const all = fileInputs().flatMap(i => [...i.files]);
+  const big = all.filter(f => f.size > MAX);
+  const note = document.getElementById('fileNote');
+  note.textContent = all.length ? `${all.length} file${all.length>1?'s':''} attached · ${(all.reduce((s,f)=>s+f.size,0)/1048576).toFixed(1)} MB` + (big.length ? ` · ${big.map(f=>f.name).join(', ')} over 10 MB, please share as a link` : '') : 'No files attached.';
+  note.style.color = big.length ? 'var(--red-deep)' : '';
+  return { all, big };
+}
+form.addEventListener('change', e => { if (e.target.type === 'file') fileSummary(); });
+
+// save / restore
+function collect(){
+  const out = {};
+  [...form.elements].forEach(el => {
+    if (!el.name || el.name === '_gotcha' || el.type === 'file') return;
+    if (el.type === 'radio') { if (el.checked) out[el.name] = el.value; }
+    else if (el.type === 'checkbox') out[el.name] = el.checked;
+    else out[el.name] = el.value;
+  });
+  for (const [kind, list] of Object.entries(lists)) {
+    out[kind + 's'] = [...list.children].map(c => { const o = {}; c.querySelectorAll('[data-k]').forEach(el => o[el.dataset.k] = el.value); return o; });
+  }
+  return out;
+}
+let tmr;
+function save(){ clearTimeout(tmr); tmr = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ d: collect(), step: cur })); document.getElementById('savebar').textContent = 'Saved on this device · ' + new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); } catch(e){} }, 400); }
+function restore(){
+  let s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  const d = s && s.d || {};
+  (d.persons && d.persons.length ? d.persons : [{role:'Director'},{role:'Producer'}]).forEach(p => addCard('person', p));
+  (d.projects && d.projects.length ? d.projects : [{}]).forEach(p => addCard('project', p));
+  const refs = d.refs && d.refs.length ? d.refs : [{},{},{}]; refs.forEach(r => addCard('ref', r));
+  [...form.elements].forEach(el => {
+    if (!el.name || el.type === 'file' || !(el.name in d)) return;
+    if (el.type === 'radio') { el.checked = d[el.name] === el.value; if (el.checked) el.dispatchEvent(new Event('change')); }
+    else if (el.type === 'checkbox') el.checked = !!d[el.name];
+    else el.value = d[el.name];
+  });
+  calcFinance();
+  return s ? (s.step || 0) : 0;
+}
+
+// validation
+function validate(i){
+  const fs = sets[i]; let firstBad = null;
+  fs.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+  const fields = [...fs.querySelectorAll('input,select,textarea')].filter(el => el.required);
+  const radioNames = new Set();
+  fields.forEach(el => {
+    if (el.type === 'radio') { radioNames.add(el.name); return; }
+    const empty = el.type === 'checkbox' ? !el.checked : !String(el.value).trim();
+    const bad = empty || (el.value && !el.checkValidity());
+    if (bad) { el.classList.add('invalid'); firstBad = firstBad || el; }
+  });
+  radioNames.forEach(n => { if (!fs.querySelector(`input[name="${n}"]:checked`)) { const seg = fs.querySelector(`input[name="${n}"]`).closest('.seg'); seg.classList.add('invalid'); firstBad = firstBad || seg; } });
+  if (i === 1 && !lists.person.children.length) { firstBad = firstBad || fs; }
+  return firstBad;
+}
+
+// navigation
+const back = document.getElementById('back'), next = document.getElementById('next'), err = document.getElementById('err');
+function go(i){
+  cur = Math.max(0, Math.min(sets.length - 1, i));
+  sets.forEach((s,j) => s.classList.toggle('on', j === cur));
+  [...nav.children].forEach((b,j) => { b.toggleAttribute('aria-current', false); if (j === cur) b.setAttribute('aria-current','step'); });
+  back.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  next.textContent = cur === sets.length - 1 ? 'Submit application' : 'Next';
+  err.textContent = '';
+  if (cur === sets.length - 1) buildReview();
+  if (matchMedia('(max-width:960px)').matches) nav.scrollTo({left: nav.children[cur].offsetLeft - 20, behavior:'smooth'});
+  save();
+}
+back.addEventListener('click', () => { go(cur - 1); document.querySelector('.app').scrollIntoView({behavior:'smooth'}); });
+next.addEventListener('click', async () => {
+  const bad = validate(cur);
+  if (bad) { err.textContent = 'Please complete the highlighted fields.'; (bad.focus ? bad : bad.querySelector('input'))?.focus?.(); bad.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  nav.children[cur].classList.add('done');
+  if (cur < sets.length - 1) { go(cur + 1); document.querySelector('.app').scrollIntoView({behavior:'smooth'}); return; }
+  // final: check every section
+  for (let i = 0; i < sets.length; i++) { if (validate(i)) { go(i); validate(i); err.textContent = 'This section still needs a few answers.'; return; } }
+  await submit();
+});
+
+// review + scorecard
+function trackRecord(){
+  const ms = [...lists.project.children].map(projectMetrics);
+  const avg = a => a.length ? a.reduce((s,x) => s + x, 0) / a.length : null;
+  const bvs = ms.map(m => m.bv).filter(x => x != null), dvs = ms.map(m => m.dv).filter(x => x != null), mxs = ms.map(m => m.mx).filter(x => x != null);
+  return { count: ms.length, budget: avg(bvs), sched: dvs.length ? dvs.filter(x => x <= 0).length / dvs.length : null, mult: avg(mxs) };
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function buildReview(){
+  const t = trackRecord();
+  document.getElementById('s_count').textContent = t.count;
+  document.getElementById('s_budget').textContent = t.budget == null ? '—' : (t.budget > 0 ? '+' : '') + (t.budget*100).toFixed(1) + '%';
+  document.getElementById('s_sched').textContent = t.sched == null ? '—' : Math.round(t.sched*100) + '%';
+  document.getElementById('s_mult').textContent = t.mult == null ? '—' : t.mult.toFixed(2) + 'x';
+  const r = document.getElementById('review'); let h = '';
+  sets.slice(0, -1).forEach(fs => {
+    const rows = [];
+    fs.querySelectorAll('.f').forEach(f => {
+      if (f.closest('.card') || f.closest('.explain:not(.show)')) return;
+      const el = f.querySelector('input,select,textarea'); if (!el || !el.value) return;
+      rows.push([f.querySelector('label').textContent.replace(/\*|\(optional\)|\(if optioned\)|\(count\)/g,'').trim(), el.value]);
+    });
+    fs.querySelectorAll('.ynq').forEach(q => { const c = q.querySelector('input:checked'); if (c) rows.push([q.querySelector('p').textContent.replace('*','').trim().slice(0,70) + '…', c.value]); });
+    fs.querySelectorAll('.card').forEach(c => {
+      const title = c.querySelector('h3').textContent;
+      const vals = [...c.querySelectorAll('[data-k]')].filter(el => el.value).map(el => el.closest('.f').querySelector('label').textContent.replace(/\*|\(optional\)|\(count\)/g,'').trim() + ': ' + el.value);
+      if (vals.length) rows.push([title, vals.join('\n')]);
+    });
+    if (rows.length) h += `<h4>${esc(fs.dataset.title)}</h4><dl>` + rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>';
+  });
+  const fl = fileInputs().flatMap(i => [...i.files].map(f => f.name));
+  if (fl.length) h += `<h4>Attached files</h4><dl><dt>Files</dt><dd>${esc(fl.join('\n'))}</dd></dl>`;
+  r.innerHTML = h || '<p>Nothing entered yet.</p>';
+}
+
+// submit
+async function submit(){
+  if (form._gotcha.value) return;
+  next.disabled = true; next.textContent = 'Submitting…';
+  const d = collect(), t = trackRecord();
+  const fmtList = (arr) => arr.map((o,i) => `#${i+1}\n` + Object.entries(o).filter(([,v]) => v).map(([k,v]) => `  ${k}: ${v}`).join('\n')).join('\n\n');
+  const payload = {
+    _subject: `Maru due diligence: ${d.proj_title || 'Untitled'} (${d.company_name || d.contact_name})`,
+    form_type: 'Filmmaker due diligence',
+    email: d.contact_email,
+    track_record_summary: `${t.count} past projects · avg budget variance ${t.budget == null ? 'n/a' : (t.budget*100).toFixed(1) + '%'} · delivered on schedule ${t.sched == null ? 'n/a' : Math.round(t.sched*100) + '%'} · avg investor multiple ${t.mult == null ? 'n/a' : t.mult.toFixed(2) + 'x'}`,
+    ...Object.fromEntries(Object.entries(d).filter(([k]) => !['persons','projects','refs'].includes(k))),
+    team: fmtList(d.persons), past_projects: fmtList(d.projects), references: fmtList(d.refs),
+    raw_json: JSON.stringify(d)
+  };
+  const { all, big } = fileSummary();
+  if (big.length) { err.textContent = 'Some files are over 10 MB. Remove them and share them as links instead.'; next.disabled = false; next.textContent = 'Submit application'; go(7); return; }
+  const sendJSON = () => fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
+  try {
+    let res, filesDropped = false;
+    if (all.length) {
+      const fd = new FormData();
+      Object.entries(payload).forEach(([k,v]) => fd.append(k, v));
+      fileInputs().forEach(i => [...i.files].forEach(f => fd.append(i.name, f, f.name)));
+      res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Accept':'application/json'}, body: fd });
+      if (!res.ok) { payload.files_not_received = all.map(f => f.name).join(', '); res = await sendJSON(); filesDropped = true; }
+    } else res = await sendJSON();
+    if (!res.ok) throw new Error(res.status);
+    if (filesDropped) document.querySelector('#done p').insertAdjacentHTML('afterend', '<p style="color:var(--red-deep)">Your answers came through, but your files didn\'t. Please email them to bbridges@marustudios.com or share them as links.</p>');
+    try { localStorage.removeItem(KEY); } catch(e){}
+    form.style.display = 'none'; document.getElementById('done').style.display = 'block';
+    document.querySelector('.app').scrollIntoView({behavior:'smooth'});
+  } catch(e) {
+    err.textContent = 'Something went wrong sending your application. Your answers are saved on this device. Please try again, or email bbridges@marustudios.com.';
+    next.disabled = false; next.textContent = 'Submit application';
+  }
+}
+
+go(restore());
+</script>
+</body>
+</html>

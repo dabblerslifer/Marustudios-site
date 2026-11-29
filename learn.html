@@ -103,6 +103,32 @@
 .term h3{font-size:19px}
 .term p{color:var(--muted);font-size:16px;margin-top:6px}
 
+
+/* case study */
+.case{background:var(--bone);color:var(--black)}
+.case .intro{color:var(--muted)}
+.cstats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px}
+@media(max-width:900px){.cstats{grid-template-columns:1fr 1fr}}
+.cs{border-top:2px solid var(--black);padding-top:18px}
+.cs .v{color:var(--black);font-family:'Archivo';font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1}
+.cs p{color:var(--muted);font-size:16px;margin-top:10px}
+.funnel{margin-top:60px;display:grid;gap:14px}
+.fr{display:grid;grid-template-columns:280px 1fr 120px;gap:22px;align-items:center}
+@media(max-width:800px){.fr{grid-template-columns:1fr 100px}.fr .tr{grid-column:1/-1;order:3}}
+.fr .lab{font-weight:600}
+.fr .lab small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.fr .tr{height:36px;background:var(--rule-light);position:relative}
+.fr .tr i{position:absolute;top:0;bottom:0;left:0}
+.fr .num{text-align:right;font-family:'JetBrains Mono';font-size:17px}
+.i-in{background:var(--black)}.i-out{background:var(--red-deep)}.i-net{background:#1d6b3a}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:64px}
+@media(max-width:900px){.lessons{grid-template-columns:1fr}}
+.ls{padding:26px 0;border-top:1px solid var(--rule-light)}
+.ls .t{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-deep)}
+.ls h3{font-size:24px;margin-top:8px}
+.ls p{color:var(--muted);font-size:17px;margin-top:10px}
+.texas-alt{background:var(--paper)!important}
+
 /* risk */
 .risk{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
 @media(max-width:900px){.risk{grid-template-columns:1fr}}
@@ -139,10 +165,11 @@
       <a href="#money"><span>02</span><b>Where the money comes from</b></a>
       <a href="#earn"><span>03</span><b>How films earn</b></a>
       <a href="#first"><span>04</span><b>Who gets paid first</b></a>
-      <a href="#texas"><span>05</span><b>Why Texas, why now</b></a>
-      <a href="#insights"><span>06</span><b>What's changing</b></a>
-      <a href="#glossary"><span>07</span><b>Glossary</b></a>
-      <a href="#risks"><span>08</span><b>The honest risks</b></a>
+      <a href="#case"><span>05</span><b>A real example: Get Out</b></a>
+      <a href="#texas"><span>06</span><b>Why Texas, why now</b></a>
+      <a href="#insights"><span>07</span><b>What's changing</b></a>
+      <a href="#glossary"><span>08</span><b>Glossary</b></a>
+      <a href="#risks"><span>09</span><b>The honest risks</b></a>
     </nav>
   </div>
 </header>
@@ -230,10 +257,41 @@
   </div>
 </section>
 
-<!-- 05 -->
-<section class="chapter bone" id="texas">
+
+<!-- case -->
+<section class="chapter bone case" id="case">
   <div class="wrap">
-    <p class="cn">05 · WHY TEXAS, WHY NOW</p>
+    <p class="cn">05 · A REAL EXAMPLE</p>
+    <h2>Get Out: from $255 million in tickets to $125 million in profit.</h2>
+    <p class="intro">Jordan Peele's 2017 horror film is one of the most profitable movies of the last decade. Here's roughly how the money moved, using Deadline's annual profit analysis of the year's biggest films.</p>
+    <div class="cstats">
+      <div class="cs"><p class="v">$4.5M</p><p>Production budget</p></div>
+      <div class="cs"><p class="v">$255M</p><p>Worldwide box office, including $176M in the US</p></div>
+      <div class="cs"><p class="v">$77M</p><p>Global marketing and release costs (P&amp;A)</p></div>
+      <div class="cs"><p class="v">$124.8M</p><p>Estimated net profit</p></div>
+    </div>
+    <div class="funnel" role="img" aria-label="Get Out revenue and costs">
+      <div class="fr"><p class="lab">Worldwide box office<small>What audiences paid at cinemas</small></p><div class="tr"><i class="i-in" style="width:100%"></i></div><p class="num">$255M</p></div>
+      <div class="fr"><p class="lab">Total revenue to the studio<small>Theatrical rentals, home video ($34.3M), TV and streaming, over years</small></p><div class="tr"><i class="i-in" style="width:97.6%"></i></div><p class="num">$248.9M</p></div>
+      <div class="fr"><p class="lab">Marketing and release<small>Prints and advertising, worldwide</small></p><div class="tr"><i class="i-out" style="width:30.2%"></i></div><p class="num">−$77M</p></div>
+      <div class="fr"><p class="lab">Other costs<small>Profit participations, residuals, distribution and other costs</small></p><div class="tr"><i class="i-out" style="width:16.7%"></i></div><p class="num">−$42.6M</p></div>
+      <div class="fr"><p class="lab">Production budget<small>The cost of making the film</small></p><div class="tr"><i class="i-out" style="width:1.8%"></i></div><p class="num">−$4.5M</p></div>
+      <div class="fr"><p class="lab">Net profit<small>About $2 back for every $1 of total cost</small></p><div class="tr"><i class="i-net" style="width:48.9%"></i></div><p class="num">$124.8M</p></div>
+    </div>
+    <div class="lessons">
+      <div class="ls"><p class="t">Lesson 1</p><h3>Marketing can cost more than the movie</h3><p>Releasing <i>Get Out</i> worldwide cost about 17 times what it took to make. For most studio films, marketing is one of the biggest costs in the whole waterfall.</p></div>
+      <div class="ls"><p class="t">Lesson 2</p><h3>Box office isn't revenue</h3><p>Cinemas keep a large share of every ticket. The studio's revenue arrives over years, from theatrical rentals, home video, TV and streaming licenses.</p></div>
+      <div class="ls"><p class="t">Lesson 3</p><h3>Headlines overstate returns</h3><p>Some reports put the film's return at 630%, counting only box office, budget and a marketing estimate. A fuller accounting of every cost still shows a big hit, at about $2 back for every $1 spent.</p></div>
+      <div class="ls"><p class="t">Lesson 4</p><h3>Small budgets have the most upside</h3><p>A low cost to make means less money at risk and more room to profit. That's why genre films and lean independent productions can return far more, relative to cost, than blockbusters.</p></div>
+    </div>
+    <p class="src">Sources: Deadline, "2017 Most Valuable Blockbuster Tournament: No. 10 Get Out" (March 2018); TheWrap (August 2017). Figures are industry estimates; "other costs" is total costs ($124.1M) less marketing and the production budget. The profit went to the studio and its financing partners, not to individual investors, and this example is not a guide to the returns of any Maru film.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter bone texas-alt" id="texas">
+  <div class="wrap">
+    <p class="cn">06 · WHY TEXAS, WHY NOW</p>
     <h2>Texas just made a ten-year bet on film.</h2>
     <p class="intro">In 2025 the state passed the largest film incentive package in its history, giving producers long-term certainty for the first time.</p>
     <div class="tx">
@@ -250,7 +308,7 @@
 <!-- 06 -->
 <section class="chapter" id="insights">
   <div class="wrap">
-    <p class="cn">06 · WHAT'S CHANGING</p>
+    <p class="cn">07 · WHAT'S CHANGING</p>
     <h2>The old model is cracking. That's the opening.</h2>
     <div class="ins">
       <div class="in"><p class="t">Streaming</p><h3>Streamers are pickier</h3><p>After years of buying everything, the big platforms now acquire fewer independent films and pay closer attention to cost. Films that arrive with a proven audience stand out.</p></div>
@@ -266,7 +324,7 @@
 <!-- 07 -->
 <section class="chapter bone" id="glossary">
   <div class="wrap">
-    <p class="cn">07 · GLOSSARY</p>
+    <p class="cn">08 · GLOSSARY</p>
     <h2>Speak the language.</h2>
     <div class="gl">
       <div class="term"><h3>Above / below the line</h3><p>Above: writers, director, producers, lead cast. Below: crew, equipment, locations and everything else.</p></div>
@@ -294,7 +352,7 @@
 <!-- 08 -->
 <section class="chapter" id="risks">
   <div class="wrap">
-    <p class="cn">08 · THE HONEST RISKS</p>
+    <p class="cn">09 · THE HONEST RISKS</p>
     <h2>Most films lose money. Here's why.</h2>
     <p class="intro">We'd rather you hear it from us. Film is a hit-driven business, and investors should go in clear-eyed.</p>
     <div class="risk">

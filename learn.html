@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn: how film finance works · Maru Studio</title>
+<meta name="description" content="A plain-English guide to the film business: how movies get made, where the money comes from, how films earn, who gets paid first, and what's changing.">
+<meta property="og:title" content="How film finance works · Maru Studio">
+<meta property="og:description" content="A plain-English guide to how films get made, financed and paid for.">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{padding:100px 0 70px}
+.hero h1{font-size:clamp(50px,8.5vw,108px)}
+.hero .lede{font-size:clamp(19px,2.2vw,24px);color:var(--grey);max-width:680px;margin-top:24px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border-top:1px solid var(--rule-dark)}
+.toc a{text-decoration:none;padding:18px 18px 18px 0;border-bottom:1px solid var(--rule-dark);display:block}
+.toc a span{display:block;font-family:'JetBrains Mono';font-size:13px;color:var(--red);letter-spacing:1.5px}
+.toc a b{font-family:'Archivo';font-weight:800;font-size:19px;display:block;margin-top:4px}
+.toc a:hover b{color:var(--red)}
+@media(max-width:900px){.toc{grid-template-columns:1fr 1fr}}
+.chapter{padding:100px 0}
+.cn{font-family:'JetBrains Mono';color:var(--red);font-size:15px;letter-spacing:2px;margin-bottom:16px}
+.bone .cn{color:var(--red-deep)}
+.intro{font-size:clamp(19px,2vw,22px);color:var(--grey);max-width:760px;margin-top:22px}
+.bone .intro{color:var(--muted)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:56px;counter-reset:p}
+@media(max-width:1000px){.pipe{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.pipe{grid-template-columns:1fr}}
+.ph{border-top:4px solid var(--black);padding:22px 20px 22px 0}
+.ph:nth-child(even){border-top-color:var(--red-deep)}
+.ph .t{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.ph h3{font-size:22px;margin-top:8px}
+.ph p{color:var(--muted);font-size:16px;margin-top:8px}
+
+/* stack */
+.stackwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;margin-top:56px;align-items:start}
+@media(max-width:900px){.stackwrap{grid-template-columns:1fr;gap:40px}}
+.stack{display:flex;flex-direction:column;height:520px;border:1px solid var(--rule-dark)}
+.seg{display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;font-weight:600}
+.seg small{font-family:'JetBrains Mono';font-weight:400;font-size:13px}
+.s1{flex:45;background:var(--bone);color:var(--black)}
+.s2{flex:20;background:var(--red);color:var(--black)}
+.s3{flex:20;background:#6f6b63;color:var(--bone)}
+.s4{flex:10;background:#3a3934;color:var(--bone)}
+.s5{flex:5;background:#232220;color:var(--grey)}
+.cap{color:var(--grey);font-size:14px;margin-top:12px}
+.defs{display:grid;gap:0}
+.def{padding:20px 0;border-top:1px solid var(--rule-dark)}
+.def:last-child{border-bottom:1px solid var(--rule-dark)}
+.def h3{font-size:22px}
+.def h3 em{font-style:normal;font-family:'JetBrains Mono';font-weight:400;font-size:13px;color:var(--red);letter-spacing:1.5px;margin-left:10px;text-transform:uppercase}
+.def p{color:var(--grey);font-size:17px;margin-top:6px}
+
+/* windows */
+.wins{margin-top:56px;display:grid;gap:12px}
+.win{display:grid;grid-template-columns:200px 1fr 220px;gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--rule-light)}
+.win:last-child{border-bottom:1px solid var(--rule-light)}
+@media(max-width:800px){.win{grid-template-columns:1fr}}
+.win h3{font-size:21px}
+.win p{color:var(--muted);font-size:16px}
+.win .bar{height:12px;background:var(--rule-light);position:relative}
+.win .bar i{position:absolute;top:0;bottom:0;background:var(--red-deep)}
+
+/* waterfall */
+.falls{margin-top:56px;display:grid;gap:0;max-width:900px}
+.fall{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--rule-dark);position:relative}
+.fall:last-child{border-bottom:1px solid var(--rule-dark)}
+.fall .n{font-family:'Archivo';font-weight:900;font-size:40px;color:var(--grey);line-height:1}
+.fall.hot .n{color:var(--red)}
+.fall h3{font-size:22px}
+.fall p{color:var(--grey);font-size:17px;margin-top:6px}
+
+/* texas */
+.tx{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px}
+@media(max-width:900px){.tx{grid-template-columns:1fr 1fr}}
+.txc{border-top:2px solid var(--black);padding-top:20px}
+.txc .v{font-family:'Archivo';font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1}
+.txc p{color:var(--muted);font-size:16px;margin-top:10px}
+.src{color:var(--muted);font-size:14px;margin-top:28px}
+.src a{color:var(--muted)}
+
+/* insights */
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:56px}
+@media(max-width:900px){.ins{grid-template-columns:1fr}}
+.in{padding:28px 0;border-top:1px solid var(--rule-dark)}
+.in .t{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.in h3{font-size:24px;margin-top:8px}
+.in p{color:var(--grey);font-size:17px;margin-top:10px}
+
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:56px}
+@media(max-width:900px){.gl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gl{grid-template-columns:1fr}}
+.term{padding:18px 0;border-top:1px solid var(--rule-light)}
+.term h3{font-size:19px}
+.term p{color:var(--muted);font-size:16px;margin-top:6px}
+
+/* risk */
+.risk{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+@media(max-width:900px){.risk{grid-template-columns:1fr}}
+.rk{border-top:2px solid var(--rule-dark);padding-top:20px}
+.rk h3{font-size:22px}
+.rk p{color:var(--grey);font-size:17px;margin-top:8px}
+.cta{text-align:center;padding:110px 0}
+.cta h2{margin-bottom:28px}
+.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--bone)!important;border:1px solid var(--grey)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Maru Studio home"><div class="dot"></div><span>MARU</span></a>
+    <div class="links">
+      <a href="example.html">Example deal</a>
+      <a href="learn.html" aria-current="page" style="color:var(--bone)">Learn</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn sm" href="./#join">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="mono k">The Maru guide</p>
+    <h1>How a film<br>actually gets paid for.</h1>
+    <p class="lede">Film finance has always happened behind closed doors. Here's the plain-English version: how movies get made, where the money comes from, and who gets paid first.</p>
+    <nav class="toc" aria-label="Chapters" style="position:static;background:none;backdrop-filter:none;border:0">
+      <a href="#make"><span>01</span><b>How films get made</b></a>
+      <a href="#money"><span>02</span><b>Where the money comes from</b></a>
+      <a href="#earn"><span>03</span><b>How films earn</b></a>
+      <a href="#first"><span>04</span><b>Who gets paid first</b></a>
+      <a href="#texas"><span>05</span><b>Why Texas, why now</b></a>
+      <a href="#insights"><span>06</span><b>What's changing</b></a>
+      <a href="#glossary"><span>07</span><b>Glossary</b></a>
+      <a href="#risks"><span>08</span><b>The honest risks</b></a>
+    </nav>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="chapter bone" id="make">
+  <div class="wrap">
+    <p class="cn">01 · HOW FILMS GET MADE</p>
+    <h2>Six stages from idea to screen.</h2>
+    <p class="intro">An independent feature usually takes one to three years from first draft to release. Money is needed long before a single ticket is sold.</p>
+    <div class="pipe">
+      <div class="ph"><p class="t">Months to years</p><h3>Development</h3><p>Rights secured, script written and rewritten, director and key cast attached, budget drafted.</p></div>
+      <div class="ph"><p class="t">Months</p><h3>Financing</h3><p>The budget gets raised from equity, presales, loans and incentives. This is where most projects stall.</p></div>
+      <div class="ph"><p class="t">2–3 months</p><h3>Pre-production</h3><p>Crew hired, locations locked, schedule built, contracts signed. Spending ramps up fast.</p></div>
+      <div class="ph"><p class="t">4–8 weeks</p><h3>Production</h3><p>Principal photography. The most expensive weeks of the whole project.</p></div>
+      <div class="ph"><p class="t">4–9 months</p><h3>Post-production</h3><p>Editing, sound, music, color and visual effects. The film becomes a finished product.</p></div>
+      <div class="ph"><p class="t">Years</p><h3>Sales and release</h3><p>Festivals, sales agents and distributors bring it to audiences around the world, format by format.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="chapter" id="money">
+  <div class="wrap">
+    <p class="cn">02 · WHERE THE MONEY COMES FROM</p>
+    <h2>Every budget is a stack.</h2>
+    <p class="intro">Independent films are rarely paid for by one source. Producers layer different kinds of money, each with its own cost, risk and place in line to be repaid.</p>
+    <div class="stackwrap">
+      <div>
+        <div class="stack" role="img" aria-label="Illustrative capital stack for an independent film">
+          <div class="seg s1"><span>Equity</span><small>~45%</small></div>
+          <div class="seg s2"><span>Tax incentives</span><small>~20%</small></div>
+          <div class="seg s3"><span>Presales</span><small>~20%</small></div>
+          <div class="seg s4"><span>Gap and bridge loans</span><small>~10%</small></div>
+          <div class="seg s5"><span>Deferments</span><small>~5%</small></div>
+        </div>
+        <p class="cap">Illustrative only. Every film's mix is different.</p>
+      </div>
+      <div class="defs">
+        <div class="def"><h3>Equity<em>Highest risk</em></h3><p>Cash from investors in exchange for a share of the film's revenue. First money in, but last in line among the major sources, so it carries the most risk and the most upside. This is the piece Maru opens to fans.</p></div>
+        <div class="def"><h3>Tax incentives<em>"Soft money"</em></h3><p>States and countries rebate a share of what productions spend locally. It's paid after the shoot, so producers often borrow against it.</p></div>
+        <div class="def"><h3>Presales<em>Contracted</em></h3><p>Distributors in specific countries agree upfront to pay a minimum guarantee for the rights to release the film there. Banks lend against those contracts.</p></div>
+        <div class="def"><h3>Gap and bridge loans<em>Senior debt</em></h3><p>Lenders cover the gap between the money raised and the budget, betting on sales that haven't happened yet. Expensive, and repaid before equity.</p></div>
+        <div class="def"><h3>Deferments<em>Paid later</em></h3><p>Cast, crew or vendors agree to take part of their fee from the film's earnings instead of upfront.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="chapter bone" id="earn">
+  <div class="wrap">
+    <p class="cn">03 · HOW FILMS EARN</p>
+    <h2>One film, many paydays.</h2>
+    <p class="intro">A film doesn't sell once. Its rights are licensed again and again, by country, by format and over time. The industry calls these release periods "windows."</p>
+    <div class="wins">
+      <div class="win"><h3>Festivals and sales</h3><p>Premieres at festivals like SXSW, Sundance or TIFF, where sales agents and distributors bid for rights.</p><div class="bar"><i style="left:0;width:18%"></i></div></div>
+      <div class="win"><h3>Theatrical</h3><p>Cinemas keep roughly half of every ticket; the rest flows to the distributor. For most indies it's more about visibility than profit.</p><div class="bar"><i style="left:12%;width:22%"></i></div></div>
+      <div class="win"><h3>Rent and buy</h3><p>Digital rental and purchase on platforms like Apple TV and Amazon, often at premium prices first.</p><div class="bar"><i style="left:24%;width:22%"></i></div></div>
+      <div class="win"><h3>Streaming licenses</h3><p>Subscription services pay a license fee for a set period and territory. Often the biggest single check.</p><div class="bar"><i style="left:34%;width:34%"></i></div></div>
+      <div class="win"><h3>Free streaming and TV</h3><p>Ad-supported services, free streaming channels and broadcast TV pay smaller fees, often for longer.</p><div class="bar"><i style="left:58%;width:30%"></i></div></div>
+      <div class="win"><h3>International</h3><p>Each country is sold separately, sometimes territory by territory, sometimes in one worldwide deal.</p><div class="bar"><i style="left:10%;width:80%"></i></div></div>
+      <div class="win"><h3>Library</h3><p>Years later, films keep earning through renewals, new platforms and catalogue sales. This is where long-term value lives.</p><div class="bar"><i style="left:70%;width:30%"></i></div></div>
+    </div>
+    <p class="src" style="margin-top:18px">Bars show roughly when each source pays over a film's life, from premiere (left) to library years (right).</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="chapter" id="first">
+  <div class="wrap">
+    <p class="cn">04 · WHO GETS PAID FIRST</p>
+    <h2>The waterfall.</h2>
+    <p class="intro">Money from a film flows down a set order of payment called the waterfall. Where you sit in it matters as much as how much the film earns.</p>
+    <div class="falls">
+      <div class="fall"><p class="n">1</p><div><h3>Exhibitors and platforms</h3><p>Cinemas and storefronts keep their share before anything goes upstream.</p></div></div>
+      <div class="fall"><p class="n">2</p><div><h3>Distributors and sales agents</h3><p>They take their fees, then recoup marketing and delivery costs they paid for, often called P&amp;A.</p></div></div>
+      <div class="fall"><p class="n">3</p><div><h3>Collection account</h3><p>What's left goes to an independent account that pays everyone else in the agreed order. It keeps the producer from touching the money first.</p></div></div>
+      <div class="fall"><p class="n">4</p><div><h3>Lenders</h3><p>Banks and gap lenders are repaid with interest.</p></div></div>
+      <div class="fall hot"><p class="n">5</p><div><h3>Equity investors recoup</h3><p>Investors get their money back, usually plus a premium of 10–20%. On Maru, this is where fans sit: paid back before profits are split.</p></div></div>
+      <div class="fall"><p class="n">6</p><div><h3>Deferments and bonuses</h3><p>Deferred fees and box-office bonuses for cast and crew.</p></div></div>
+      <div class="fall hot"><p class="n">7</p><div><h3>Profits</h3><p>Everything after that is split between investors and the production team, under a split agreed before the film is made.</p></div></div>
+    </div>
+    <p style="margin-top:44px"><a class="btn" href="example.html#payout">See the waterfall with real numbers</a></p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter bone" id="texas">
+  <div class="wrap">
+    <p class="cn">05 · WHY TEXAS, WHY NOW</p>
+    <h2>Texas just made a ten-year bet on film.</h2>
+    <p class="intro">In 2025 the state passed the largest film incentive package in its history, giving producers long-term certainty for the first time.</p>
+    <div class="tx">
+      <div class="txc"><p class="v">$1.5B</p><p>Committed to the Texas film incentive program over ten years, through 2035.</p></div>
+      <div class="txc"><p class="v">$300M</p><p>Available every two years, up from $200 million in 2023.</p></div>
+      <div class="txc"><p class="v">25%</p><p>Base cash rebate for productions spending at least $1.5 million in Texas.</p></div>
+      <div class="txc"><p class="v">31%</p><p>Possible rebate with extra uplifts for qualifying projects.</p></div>
+    </div>
+    <p class="intro" style="margin-top:44px">Productions also have to hire Texans: at least 35% of cast and crew from 2025, rising over time. For a fan-financed studio based in Dallas, that means more money going further and more local talent on every set.</p>
+    <p class="src">Sources: Texas Senate Bill 22 (2025); Dallas Morning News; UT Austin Moody College, Roadmap to the Texas Media Industries; KERA News. Rules and rates are set by the Texas Film Commission and may change.</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="chapter" id="insights">
+  <div class="wrap">
+    <p class="cn">06 · WHAT'S CHANGING</p>
+    <h2>The old model is cracking. That's the opening.</h2>
+    <div class="ins">
+      <div class="in"><p class="t">Streaming</p><h3>Streamers are pickier</h3><p>After years of buying everything, the big platforms now acquire fewer independent films and pay closer attention to cost. Films that arrive with a proven audience stand out.</p></div>
+      <div class="in"><p class="t">Audiences</p><h3>Fans have become financiers</h3><p>Angel Studios raised money for <i>Sound of Freedom</i> from thousands of individual investors before the film became a box office hit. Legion M built a studio around fan shareholders. Fans with a stake in a film become its marketers.</p></div>
+      <div class="in"><p class="t">Distribution</p><h3>Free streaming is growing</h3><p>Ad-supported services and free streaming channels give films more places to earn after their first windows, and keep libraries working for years.</p></div>
+      <div class="in"><p class="t">Regulation</p><h3>The rules opened up</h3><p>Federal rules now let companies raise money from everyday investors online, under SEC limits and disclosures. Film investing used to be for insiders. It doesn't have to be.</p></div>
+      <div class="in"><p class="t">Production</p><h3>Production is spreading out</h3><p>Better incentives and lower costs are pulling shoots out of Los Angeles to states like Texas, Georgia and New Mexico.</p></div>
+      <div class="in"><p class="t">Value</p><h3>Libraries hold value</h3><p>Rights to finished films keep earning and are bought and sold as assets. A studio that keeps its rights builds something that compounds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="chapter bone" id="glossary">
+  <div class="wrap">
+    <p class="cn">07 · GLOSSARY</p>
+    <h2>Speak the language.</h2>
+    <div class="gl">
+      <div class="term"><h3>Above / below the line</h3><p>Above: writers, director, producers, lead cast. Below: crew, equipment, locations and everything else.</p></div>
+      <div class="term"><h3>Backend</h3><p>A share of a film's profits, paid after costs are recouped.</p></div>
+      <div class="term"><h3>Chain of title</h3><p>The paper trail proving who owns the story and the right to make the film.</p></div>
+      <div class="term"><h3>Collection account</h3><p>An independent account that receives a film's revenue and pays everyone in the agreed order.</p></div>
+      <div class="term"><h3>Completion bond</h3><p>Insurance that guarantees a film will be finished and delivered on budget.</p></div>
+      <div class="term"><h3>Contingency</h3><p>A reserve in the budget, often around 10%, for the unexpected.</p></div>
+      <div class="term"><h3>Deliverables</h3><p>The technical and legal package a distributor needs to release the film.</p></div>
+      <div class="term"><h3>Escrow</h3><p>Money held by a neutral third party and released only when agreed conditions are met.</p></div>
+      <div class="term"><h3>Gap financing</h3><p>A loan against the estimated value of rights that haven't been sold yet.</p></div>
+      <div class="term"><h3>Minimum guarantee (MG)</h3><p>The fixed amount a distributor commits to pay for rights, whatever the film earns.</p></div>
+      <div class="term"><h3>P&amp;A</h3><p>Prints and advertising: the cost of marketing and releasing a film.</p></div>
+      <div class="term"><h3>Premium</h3><p>The extra percentage paid to investors on top of their money back, before profits are shared.</p></div>
+      <div class="term"><h3>Presale</h3><p>Selling distribution rights in a territory before the film is finished.</p></div>
+      <div class="term"><h3>Recoupment</h3><p>Earning back the money that was put in.</p></div>
+      <div class="term"><h3>Revenue share</h3><p>A right to be paid from what a film earns, without owning the film itself.</p></div>
+      <div class="term"><h3>Sales agent</h3><p>The company that sells a film's rights to distributors around the world.</p></div>
+      <div class="term"><h3>Territory</h3><p>A country or region where rights are sold separately.</p></div>
+      <div class="term"><h3>Waterfall</h3><p>The order in which everyone gets paid from a film's revenue.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="chapter" id="risks">
+  <div class="wrap">
+    <p class="cn">08 · THE HONEST RISKS</p>
+    <h2>Most films lose money. Here's why.</h2>
+    <p class="intro">We'd rather you hear it from us. Film is a hit-driven business, and investors should go in clear-eyed.</p>
+    <div class="risk">
+      <div class="rk"><h3>Hits pay for misses</h3><p>A small number of films earn most of the money. Backing several titles spreads that risk; backing one concentrates it.</p></div>
+      <div class="rk"><h3>Money arrives slowly</h3><p>Revenue trickles in over years, after distributors take their fees and costs. Patience is part of the deal.</p></div>
+      <div class="rk"><h3>You can't easily sell</h3><p>There's no market to cash out early. Only invest money you won't need for a long time.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Ready to see how it works on Maru?</h2>
+    <div class="row"><a class="btn" href="example.html">Walk through an example deal</a><a class="btn ghost" href="faq.html">Read the FAQ</a></div>
+  </div>
+</div>
+
+<div class="legal">
+  <div class="wrap">
+    <p>This guide is general educational information about the film industry. It isn't investment, legal or tax advice, and figures are approximate and may change. Maru Studio is not currently offering securities, and this website is not an offer to sell or a solicitation of an offer to buy any security. No money or other consideration is being solicited, and if sent in response, will not be accepted. An indication of interest involves no obligation or commitment of any kind.</p>
+    <p>Investing in films and series is speculative and involves a high degree of risk, including the loss of your entire investment.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-light.svg" alt="Maru Studio">
+    <p class="mono">Dallas, Texas · <a href="mailto:bbridges@marustudios.com">bbridges@marustudios.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

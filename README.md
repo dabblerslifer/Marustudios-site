@@ -10,6 +10,8 @@ A single-page site (no build step) for Maru Studio's fan waitlist. Host it free 
 ## Pages
 - `index.html`: the fan waitlist
 - `example.html`: an interactive walkthrough of a hypothetical deal
+- `learn.html`: a plain-English guide to film finance
+- `faq.html`: frequently asked questions
 - `site.css`: shared styles
 
 ## Turn on the sign-up form

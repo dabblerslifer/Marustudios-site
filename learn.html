@@ -129,6 +129,40 @@
 .ls p{color:var(--muted);font-size:17px;margin-top:10px}
 .texas-alt{background:var(--paper)!important}
 
+
+/* series */
+.deals{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
+@media(max-width:1000px){.deals{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.deals{grid-template-columns:1fr}}
+.deal{border-top:3px solid var(--rule-dark);padding-top:20px}
+.deal.hl{border-top-color:var(--red)}
+.deal .t{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.deal h3{font-size:23px;margin-top:8px}
+.deal p{color:var(--grey);font-size:16px;margin-top:10px}
+.deal dl{margin:14px 0 0;display:grid;gap:6px}
+.deal dt{font-family:'JetBrains Mono';font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--grey)}
+.deal dd{margin:0 0 8px;font-size:15px}
+.subd{font-family:'Archivo';font-weight:800;font-size:28px;margin:80px 0 0;padding-top:28px;border-top:1px solid var(--rule-dark)}
+.plat{margin-top:28px;width:100%;border-collapse:collapse;font-size:16px;min-width:720px}
+.plat th{font-family:'JetBrains Mono';font-weight:400;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--rule-dark)}
+.plat td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule-dark);vertical-align:top;color:var(--grey)}
+.plat td:first-child{color:var(--bone);font-weight:600}
+.plat td:first-child small{display:block;font-weight:400;color:var(--grey);font-size:13px}
+.tablewrap{overflow-x:auto}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:28px}
+@media(max-width:900px){.req{grid-template-columns:1fr}}
+.req h3{font-size:22px;padding-top:16px;border-top:2px solid var(--rule-dark)}
+.req ul{margin:12px 0 0;padding:0;list-style:none}
+.req li{color:var(--grey);font-size:16px;padding:8px 0 8px 22px;position:relative;border-bottom:1px solid #1f1e1c}
+.req li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.chosen{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px;align-items:start}
+@media(max-width:900px){.chosen{grid-template-columns:1fr;gap:36px}}
+.tl2 > div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--rule-light)}
+.tl2 > div:last-child{border-bottom:1px solid var(--rule-light)}
+.tl2 .y{font-family:'JetBrains Mono';font-size:14px;color:var(--red-deep);padding-top:3px}
+.tl2 h3{font-size:19px}
+.tl2 p{color:var(--muted);font-size:16px;margin-top:4px}
+
 /* risk */
 .risk{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
 @media(max-width:900px){.risk{grid-template-columns:1fr}}
@@ -165,11 +199,13 @@
       <a href="#money"><span>02</span><b>Where the money comes from</b></a>
       <a href="#earn"><span>03</span><b>How films earn</b></a>
       <a href="#first"><span>04</span><b>Who gets paid first</b></a>
-      <a href="#case"><span>05</span><b>A real example: Get Out</b></a>
-      <a href="#texas"><span>06</span><b>Why Texas, why now</b></a>
-      <a href="#insights"><span>07</span><b>What's changing</b></a>
-      <a href="#glossary"><span>08</span><b>Glossary</b></a>
-      <a href="#risks"><span>09</span><b>The honest risks</b></a>
+      <a href="#case"><span>05</span><b>A film example: Get Out</b></a>
+      <a href="#series"><span>06</span><b>How series make money</b></a>
+      <a href="#chosen"><span>07</span><b>A series example: The Chosen</b></a>
+      <a href="#texas"><span>08</span><b>Why Texas, why now</b></a>
+      <a href="#insights"><span>09</span><b>What's changing</b></a>
+      <a href="#glossary"><span>10</span><b>Glossary</b></a>
+      <a href="#risks"><span>11</span><b>The honest risks</b></a>
     </nav>
   </div>
 </header>
@@ -261,7 +297,7 @@
 <!-- case -->
 <section class="chapter bone case" id="case">
   <div class="wrap">
-    <p class="cn">05 · A REAL EXAMPLE</p>
+    <p class="cn">05 · A FILM EXAMPLE</p>
     <h2>Get Out: from $255 million in tickets to $125 million in profit.</h2>
     <p class="intro">Jordan Peele's 2017 horror film is one of the most profitable movies of the last decade. Here's roughly how the money moved, using Deadline's annual profit analysis of the year's biggest films.</p>
     <div class="cstats">
@@ -288,10 +324,77 @@
   </div>
 </section>
 
-<!-- 05 -->
-<section class="chapter bone texas-alt" id="texas">
+
+<!-- series -->
+<section class="chapter" id="series">
   <div class="wrap">
-    <p class="cn">06 · WHY TEXAS, WHY NOW</p>
+    <p class="cn">06 · HOW SERIES MAKE MONEY</p>
+    <h2>TV works differently. Here's how.</h2>
+    <p class="intro">A film sells its rights again and again. Most series are paid for upfront by a platform, episode by episode, and who owns the rights afterward decides who makes money later.</p>
+    <div class="deals">
+      <div class="deal"><p class="t">Streamer original</p><h3>Cost-plus</h3><p>The platform pays the full budget plus a premium and owns the show worldwide, usually for good.</p><dl><dt>Producer gets</dt><dd>The budget plus a premium, commonly 10–30%</dd><dt>Upside</dt><dd>Little or none after that. Success bonuses at best.</dd></dl></div>
+      <div class="deal"><p class="t">Traditional</p><h3>License</h3><p>A network or platform pays a fee to air the show for a set time in a set territory. The producer keeps ownership.</p><dl><dt>Producer gets</dt><dd>A fee that often covers only part of the budget</dd><dt>Upside</dt><dd>Sell other countries, later windows and the library</dd></dl></div>
+      <div class="deal"><p class="t">Growing again</p><h3>Split rights</h3><p>Different partners buy different territories or windows, and co-financiers share the budget.</p><dl><dt>Producer gets</dt><dd>Several smaller checks that add up</dd><dt>Upside</dt><dd>Keeps a share of the rights and future sales</dd></dl></div>
+      <div class="deal hl"><p class="t">The Maru model</p><h3>Fund it, own it</h3><p>Raise the budget independently, make the show, then license it to platforms with an audience already attached.</p><dl><dt>Producer gets</dt><dd>License fees, territory by territory</dd><dt>Upside</dt><dd>Kept, and shared with the investors who funded it</dd></dl></div>
+    </div>
+
+    <h3 class="subd">Where shows end up, and how they pay</h3>
+    <div class="tablewrap">
+    <table class="plat">
+      <thead><tr><th>Type</th><th>Examples</th><th>Viewer pays with</th><th>How the producer gets paid</th></tr></thead>
+      <tbody>
+        <tr><td>SVOD<small>Subscription streaming</small></td><td>Netflix, Prime Video, Max, Disney+, Apple TV+</td><td>A monthly subscription</td><td>A cost-plus buyout, or a flat license fee for a term and territory. Platforms share little viewing data.</td></tr>
+        <tr><td>AVOD<small>Ad-supported on demand</small></td><td>Tubi, Pluto TV, The Roku Channel, YouTube</td><td>Watching ads</td><td>Usually a share of the ad revenue the show earns, sometimes with a minimum guarantee.</td></tr>
+        <tr><td>FAST<small>Free ad-supported channels</small></td><td>Channels on Pluto TV, Samsung TV Plus, Roku</td><td>Watching ads</td><td>An ad revenue share, often for a whole channel or block of episodes.</td></tr>
+        <tr><td>TVOD / EST<small>Rent or buy</small></td><td>Apple TV, Amazon, Google Play</td><td>A rental or purchase</td><td>A share of each sale after the store's cut.</td></tr>
+        <tr><td>Linear TV<small>Broadcast and cable</small></td><td>Networks and cable channels</td><td>Ads and cable fees</td><td>License fees per episode, plus later syndication to other channels.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src" style="color:var(--grey)">Most shows move through several of these over their life: a premium window first, then cheaper and free windows, then the library.</p>
+
+    <h3 class="subd">What streamers require before they'll buy</h3>
+    <div class="req">
+      <div><h3>Technical delivery</h3><ul><li>4K picture, usually in HDR such as Dolby Vision</li><li>Shot on cameras from the platform's approved list</li><li>A 5.1 or Atmos sound mix, plus separate music and effects tracks</li><li>Closed captions and subtitles, often in many languages</li><li>A clean pass through the platform's quality control</li></ul></div>
+      <div><h3>Legal and insurance</h3><ul><li>Clean chain of title for the story and scripts</li><li>Errors and omissions (E&amp;O) insurance</li><li>Clearances for music, locations, logos, artwork and likenesses</li><li>Music cue sheets and signed cast and crew agreements</li><li>Union paperwork and residual reporting where it applies</li></ul></div>
+      <div><h3>The business case</h3><ul><li>A showrunner and producers with delivery track records</li><li>A season plan: episode count, runtimes and budget per episode</li><li>Proof of an audience: data, fans, a hit pilot or known IP</li><li>Exclusivity, territories and holdbacks spelled out</li><li>A delivery date the team can actually hit</li></ul></div>
+    </div>
+    <p class="src" style="color:var(--grey)">Exact specs vary by platform and change often. Each streamer publishes its own delivery requirements.</p>
+  </div>
+</section>
+
+<section class="chapter bone" id="chosen">
+  <div class="wrap">
+    <p class="cn">07 · A SERIES EXAMPLE</p>
+    <h2>The Chosen: a fan-funded show that kept its rights.</h2>
+    <p class="intro">The series about the life of Jesus started outside Hollywood, raised its first season from fans, and later signed a major streaming deal on its own terms.</p>
+    <div class="cstats">
+      <div class="cs"><p class="v">$10M+</p><p>Raised for season one from fan investors</p></div>
+      <div class="cs"><p class="v">16,000+</p><p>Investors in the first season</p></div>
+      <div class="cs"><p class="v">5</p><p>Seasons released by 2025, with the final two to come</p></div>
+      <div class="cs"><p class="v">$20M</p><p>Raised from fans to fund the first two seasons</p></div>
+    </div>
+    <div class="chosen">
+      <div class="tl2">
+        <div><p class="y">2018–19</p><div><h3>Crowdfunded first season</h3><p>A short pilot episode was used to raise over $10 million from fans for season one, at the time the largest crowdfunded media project ever.</p></div></div>
+        <div><p class="y">2019–24</p><div><h3>Free first, then everywhere</h3><p>Released on its own app, then licensed to Netflix, The CW and Prime Video at the same time, reaching far more viewers.</p></div></div>
+        <div><p class="y">2024–25</p><div><h3>Seasons as theatrical events</h3><p>New seasons premiered in cinemas before streaming, turning episodes into ticket sales.</p></div></div>
+        <div><p class="y">2025</p><div><h3>The big deal</h3><p>Amazon MGM Studios took exclusive U.S. streaming rights to seasons one through five and future seasons, plus theatrical rights to the final two. Lionsgate handles worldwide distribution, and the creator kept creative control.</p></div></div>
+      </div>
+      <div class="lessons" style="grid-template-columns:1fr;margin-top:0">
+        <div class="ls" style="border-top:0;padding-top:0"><p class="t">Lesson 1</p><h3>Owning the rights is the whole game</h3><p>Because the show wasn't sold upfront on a cost-plus deal, its owners could license it to several platforms at once, then sell an exclusive later.</p></div>
+        <div class="ls"><p class="t">Lesson 2</p><h3>Audience first, platform second</h3><p>It arrived at the streamers with millions of fans already watching. That's leverage a pitch deck can't buy.</p></div>
+        <div class="ls"><p class="t">Lesson 3</p><h3>Fans fund, fans market</h3><p>Much of the early marketing was fans sharing the pilot and episodes on social media. Investors became the show's loudest promoters.</p></div>
+      </div>
+    </div>
+    <p class="src">Sources: Fox News; Christian Post; Crosswalk; Variety, TheWrap and World Screen (February 2025); Willkie Farr &amp; Gallagher. Reported investor counts for season one range from about 15,000 to 19,000. This history is shown to explain how series rights work. It isn't a guide to the returns of any investor or any Maru project.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="chapter bone texas-alt" id="texas" style="border-top:1px solid var(--rule-light)">
+  <div class="wrap">
+    <p class="cn">08 · WHY TEXAS, WHY NOW</p>
     <h2>Texas just made a ten-year bet on film.</h2>
     <p class="intro">In 2025 the state passed the largest film incentive package in its history, giving producers long-term certainty for the first time.</p>
     <div class="tx">
@@ -308,7 +411,7 @@
 <!-- 06 -->
 <section class="chapter" id="insights">
   <div class="wrap">
-    <p class="cn">07 · WHAT'S CHANGING</p>
+    <p class="cn">09 · WHAT'S CHANGING</p>
     <h2>The old model is cracking. That's the opening.</h2>
     <div class="ins">
       <div class="in"><p class="t">Streaming</p><h3>Streamers are pickier</h3><p>After years of buying everything, the big platforms now acquire fewer independent films and pay closer attention to cost. Films that arrive with a proven audience stand out.</p></div>
@@ -324,7 +427,7 @@
 <!-- 07 -->
 <section class="chapter bone" id="glossary">
   <div class="wrap">
-    <p class="cn">08 · GLOSSARY</p>
+    <p class="cn">10 · GLOSSARY</p>
     <h2>Speak the language.</h2>
     <div class="gl">
       <div class="term"><h3>Above / below the line</h3><p>Above: writers, director, producers, lead cast. Below: crew, equipment, locations and everything else.</p></div>
@@ -333,6 +436,8 @@
       <div class="term"><h3>Collection account</h3><p>An independent account that receives a film's revenue and pays everyone in the agreed order.</p></div>
       <div class="term"><h3>Completion bond</h3><p>Insurance that guarantees a film will be finished and delivered on budget.</p></div>
       <div class="term"><h3>Contingency</h3><p>A reserve in the budget, often around 10%, for the unexpected.</p></div>
+      <div class="term"><h3>AVOD and FAST</h3><p>Free streaming paid for by ads. FAST services look like traditional TV channels.</p></div>
+      <div class="term"><h3>Cost-plus</h3><p>A streamer pays a show’s full budget plus a premium and keeps the rights.</p></div>
       <div class="term"><h3>Deliverables</h3><p>The technical and legal package a distributor needs to release the film.</p></div>
       <div class="term"><h3>Escrow</h3><p>Money held by a neutral third party and released only when agreed conditions are met.</p></div>
       <div class="term"><h3>Gap financing</h3><p>A loan against the estimated value of rights that haven't been sold yet.</p></div>
@@ -342,6 +447,7 @@
       <div class="term"><h3>Presale</h3><p>Selling distribution rights in a territory before the film is finished.</p></div>
       <div class="term"><h3>Recoupment</h3><p>Earning back the money that was put in.</p></div>
       <div class="term"><h3>Revenue share</h3><p>A right to be paid from what a film earns, without owning the film itself.</p></div>
+      <div class="term"><h3>SVOD</h3><p>Subscription streaming, like Netflix or Prime Video.</p></div>
       <div class="term"><h3>Sales agent</h3><p>The company that sells a film's rights to distributors around the world.</p></div>
       <div class="term"><h3>Territory</h3><p>A country or region where rights are sold separately.</p></div>
       <div class="term"><h3>Waterfall</h3><p>The order in which everyone gets paid from a film's revenue.</p></div>
@@ -352,7 +458,7 @@
 <!-- 08 -->
 <section class="chapter" id="risks">
   <div class="wrap">
-    <p class="cn">09 · THE HONEST RISKS</p>
+    <p class="cn">11 · THE HONEST RISKS</p>
     <h2>Most films lose money. Here's why.</h2>
     <p class="intro">We'd rather you hear it from us. Film is a hit-driven business, and investors should go in clear-eyed.</p>
     <div class="risk">

@@ -204,21 +204,21 @@ input[type=range]{width:100%;margin:26px 0 8px;accent-color:var(--red);height:28
   <div class="wrap">
     <p class="stepno">STEP 03 · YOU INVEST</p>
     <h2>Pick an amount. See what you get.</h2>
-    <p class="sub">Drag the slider. Your screen credit, premiere perks and share of the film update as you go.</p>
+    <p class="sub">Drag the slider. Your screen credit, screening perks and share of the film update as you go.</p>
     <div class="inv">
       <div>
         <p class="mono" style="color:var(--grey)">Your investment</p>
         <p class="amt" id="amt">$1,000</p>
         <input type="range" id="rng" min="0" max="100" step="1" value="12" aria-label="Investment amount">
-        <div class="ticks"><span>$500</span><span>$50,000</span></div>
+        <div class="ticks"><span>$500</span><span>$50,000+</span></div>
         <div class="quick" id="quick">
-          <button data-v="500">$500</button><button data-v="1000" aria-pressed="true">$1,000</button><button data-v="2500">$2,500</button><button data-v="10000">$10,000</button><button data-v="25000">$25,000</button><button data-v="50000">$50,000</button>
+          <button data-v="500">$500</button><button data-v="1000" aria-pressed="true">$1,000</button><button data-v="2500">$2,500</button><button data-v="10000">$10,000</button><button data-v="25000">$25,000</button><button data-v="50000">$50,000+</button>
         </div>
       </div>
       <div class="panel">
         <p class="tiername" id="tier">Extra</p>
         <div class="row"><span>Screen credit</span><span id="credit">End credits</span></div>
-        <div class="row"><span>Premiere</span><span id="prem">1 ticket or virtual premiere</span></div>
+        <div class="row"><span>Screening</span><span id="prem">Virtual screening</span></div>
         <div class="row"><span>Themed gift</span><span id="gift">Poster or pin</span></div>
         <div class="row"><span>Your share of the investor pool</span><span id="share">0.04%</span></div>
         <div class="row"><span>Paid back first, up to</span><span id="cap">$1,200</span></div>
@@ -287,7 +287,7 @@ input[type=range]{width:100%;margin:26px 0 8px;accent-color:var(--red);height:28
     <div class="feed">
       <div class="post"><p class="d">Month 1</p><div><h3>Casting announced</h3><p>Lead role cast. Investors see the audition tape first.</p></div></div>
       <div class="post"><p class="d">Month 3</p><div><h3>Cameras roll in Dallas</h3><p>Daily set diary, plus a lottery for investor set visits.</p></div></div>
-      <div class="post"><p class="d">Month 9</p><div><h3>Festival premiere</h3><p>Ticket holders walk the carpet. Everyone else streams the Q&amp;A.</p></div></div>
+      <div class="post"><p class="d">Month 9</p><div><h3>Festival premiere</h3><p>Investors at $5,000 and up walk the carpet. Everyone else gets a private screening and the Q&amp;A.</p></div></div>
       <div class="post"><p class="d">Month 12+</p><div><h3>Quarterly statements</h3><p>What the film earned, where it went, and what was paid out.</p></div></div>
     </div>
   </div>
@@ -319,11 +319,11 @@ const RAISE = 2500000, CAP = 1.2, SPLIT = 0.5;
 const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 const fmtM = n => n >= 1e6 ? '$' + (n/1e6).toFixed(n % 1e6 === 0 ? 1 : 1) + 'M' : (n >= 1e3 ? '$' + Math.round(n/1e3) + 'K' : fmt(n));
 const TIERS = [
-  [50000,'Executive Producer','Executive Producer credit','4 tickets, set visit, after-party','Signed script or prop'],
-  [25000,'Co-Producer','Co-Producer credit','4 tickets and a set visit',"Collector's piece"],
-  [10000,'Associate Producer','Associate Producer credit','2 tickets and the after-party','Limited edition'],
-  [2500,'Special Thanks','Special Thanks credit','2 tickets','Signed poster'],
-  [500,'Extra','End credits','1 ticket or virtual premiere','Poster or pin']
+  [50000,'Executive Producer','Executive Producer credit','4 premiere tickets, set visit, after-party','Signed script or prop'],
+  [25000,'Co-Producer','Co-Producer credit','4 premiere tickets and a set visit',"Collector's piece"],
+  [10000,'Associate Producer','Associate Producer credit','2 premiere tickets and the after-party','Limited edition'],
+  [2500,'Special Thanks','Special Thanks credit','Private screening','Signed poster'],
+  [500,'Extra','End credits','Virtual screening','Poster or pin']
 ];
 let amount = 1000, receipts = 4000000, stage = 0;
 
@@ -334,11 +334,11 @@ const toPos = a => Math.round(100 * Math.log(a/500) / Math.log(100));
 
 function setAmount(a){
   amount = a;
-  document.getElementById('amt').textContent = fmt(a);
+  document.getElementById('amt').textContent = fmt(a) + (a >= 50000 ? '+' : '');
   const t = TIERS.find(t => a >= t[0]);
   document.getElementById('tier').textContent = t[1];
   document.getElementById('credit').textContent = t[2];
-  document.getElementById('prem').textContent = t[3];
+  document.getElementById('prem').textContent = (a >= 5000 && a < 10000) ? 'Private screening and 2 premiere tickets' : t[3];
   document.getElementById('gift').textContent = t[4];
   const pct = a / RAISE * 100;
   document.getElementById('share').textContent = (pct < 0.1 ? pct.toFixed(3) : pct.toFixed(2)) + '%';

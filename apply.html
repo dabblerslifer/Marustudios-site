@@ -289,7 +289,7 @@ input[type=file]{padding:11px;background:#fff;font-size:15px}
               <div class="f"><label>Sales estimates <span class="opt">(optional)</span></label><input name="doc_estimates" type="url" placeholder="https://"></div>
             </div>
             <h3 class="sub">Upload files</h3>
-            <p class="intro" style="margin-top:-6px">Attach files directly if you'd rather not share links. PDF, Word, Excel, images or short video clips. Keep each file under 10 MB; for anything larger, use a link above.</p>
+            <p class="intro" style="margin-top:-6px">Attach files directly if you'd rather not share links. PDF, Word, Excel, images or short video clips. Up to 10 files, each under 25 MB. For anything larger, like a full cut of a film, use a link.</p>
             <div class="grid">
               <div class="f"><label>Screenplay or series bible <span class="opt">(file)</span></label><input type="file" name="file_script" accept=".pdf,.fdx,.doc,.docx"></div>
               <div class="f"><label>Budget top sheet or full budget <span class="opt">(file)</span></label><input type="file" name="file_budget" accept=".pdf,.xls,.xlsx,.csv,.mbd"></div>
@@ -528,13 +528,13 @@ form.addEventListener('input', () => { calcFinance(); save(); });
 
 // files
 const fileInputs = () => [...form.querySelectorAll('input[type=file]')];
-const MAX = 10 * 1024 * 1024;
+const MAX = 25 * 1024 * 1024, MAXFILES = 10;
 function fileSummary(){
   const all = fileInputs().flatMap(i => [...i.files]);
   const big = all.filter(f => f.size > MAX);
   const note = document.getElementById('fileNote');
-  note.textContent = all.length ? `${all.length} file${all.length>1?'s':''} attached · ${(all.reduce((s,f)=>s+f.size,0)/1048576).toFixed(1)} MB` + (big.length ? ` · ${big.map(f=>f.name).join(', ')} over 10 MB, please share as a link` : '') : 'No files attached.';
-  note.style.color = big.length ? 'var(--red-deep)' : '';
+  note.textContent = all.length ? `${all.length} file${all.length>1?'s':''} attached · ${(all.reduce((s,f)=>s+f.size,0)/1048576).toFixed(1)} MB` + (big.length ? ` · ${big.map(f=>f.name).join(', ')} over 25 MB, please share as a link` : '') + (all.length > MAXFILES ? ` · limit is ${MAXFILES} files, please remove some or share links` : '') : 'No files attached.';
+  note.style.color = (big.length || all.length > MAXFILES) ? 'var(--red-deep)' : '';
   return { all, big };
 }
 form.addEventListener('change', e => { if (e.target.type === 'file') fileSummary(); });
@@ -663,7 +663,7 @@ async function submit(){
     raw_json: JSON.stringify(d)
   };
   const { all, big } = fileSummary();
-  if (big.length) { err.textContent = 'Some files are over 10 MB. Remove them and share them as links instead.'; next.disabled = false; next.textContent = 'Submit application'; go(7); return; }
+  if (big.length || all.length > MAXFILES) { err.textContent = big.length ? 'Some files are over 25 MB. Remove them and share them as links instead.' : 'You can attach up to 10 files. Remove some and share them as links instead.'; next.disabled = false; next.textContent = 'Submit application'; go(7); return; }
   const sendJSON = () => fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
   try {
     let res, filesDropped = false;

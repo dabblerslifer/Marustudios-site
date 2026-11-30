@@ -32,3 +32,7 @@ Share links can add `?ref=name`. The value is saved with each sign-up, so you ca
 
 ## Before launch
 Have securities counsel review the copy and the legal notice at the bottom of the page before the site goes public.
+
+## Investor portal
+
+The `portal/` folder is a separate app (Next.js + Supabase) for investor sign-in, the questionnaire, offerings and data rooms, DocuSign subscriptions and portfolio tracking. It deploys to Vercel, not GitHub Pages. Setup steps are in [`portal/README.md`](portal/README.md).

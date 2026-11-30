@@ -1,0 +1,4 @@
+# GitHub Pages: publish the marketing site only. The investor portal in /portal deploys to Vercel.
+exclude:
+  - portal
+  - README.md

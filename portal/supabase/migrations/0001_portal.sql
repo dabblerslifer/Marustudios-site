@@ -205,7 +205,7 @@ create trigger guard_profile_update
   for each row execute function public.guard_profile_update();
 
 create or replace function public.touch_updated_at()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   new.updated_at := now();
   return new;
@@ -319,6 +319,21 @@ create policy "investor updates" on public.updates
   );
 create policy "admin manages updates" on public.updates
   for all using (public.is_admin()) with check (public.is_admin());
+
+-- ---------------------------------------------------------------------------
+-- Privileges. Newer Supabase projects don't open tables to the API by default.
+-- Signed-in users reach tables only through the policies above; anonymous
+-- visitors get nothing. Policy helpers aren't callable as public API functions.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+revoke all on all tables in schema public from anon;
+revoke execute on function public.is_admin(), public.is_approved(), public.holds(uuid), public.offering_visible(uuid),
+  public.handle_new_user(), public.guard_profile_update() from public, anon;
+grant execute on function public.is_admin(), public.is_approved(), public.holds(uuid), public.offering_visible(uuid)
+  to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- Storage

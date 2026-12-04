@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   title: { default: 'Investor Portal · Maru Studio', template: '%s · Maru Studio' },
   description: 'Maru Studio investor portal',
   robots: { index: false, follow: false },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { title: 'Maru', capable: true, statusBarStyle: 'black-translucent' },
+  other: { 'theme-color': '#0E0E0D' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

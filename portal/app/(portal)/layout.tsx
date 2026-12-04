@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { requireUser, isApproved } from '@/lib/auth';
+import { MAIN_SITE_URL } from '@/lib/site';
 import NavLinks from '@/components/NavLinks';
 import Legal from '@/components/Legal';
 
@@ -21,11 +21,11 @@ export default async function PortalLayout({ children }: { children: React.React
     <>
       <header className="topbar">
         <div className="wrap">
-          <Link href="/dashboard" className="brand">
+          <a href={MAIN_SITE_URL} className="brand" aria-label="Maru Studio home">
             <span className="dot" />
             <span>MARU</span>
             <em>INVESTOR PORTAL</em>
-          </Link>
+          </a>
           <NavLinks links={links} />
         </div>
       </header>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Projectionist · Coming soon to Maru</title>
-<meta name="description" content="Joe R. Lansdale's The Projectionist: a crime thriller shooting at the Texas Theater in Dallas, with James Paxton, Bruce Campbell and James Purefoy attached. Coming soon to Maru.">
+<meta name="description" content="Joe R. Lansdale's The Projectionist: a crime thriller directed by Joe R. Lansdale at the Texas Theater in Dallas, with James Paxton, Bruce Campbell and James Purefoy attached. Coming soon to Maru.">
 <meta property="og:title" content="Joe R. Lansdale's The Projectionist · Coming soon to Maru">
 <meta property="og:description" content="A quiet projectionist. A small East Texas town. Mobsters come for the theater he calls home, and his dark past answers.">
 <meta property="og:type" content="website">
@@ -32,11 +32,16 @@ section{padding:100px 0}
 
 /* hero */
 .fhero{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.fhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.9}
+.fhero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.55}
 .fhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,13,.35) 0%,rgba(14,14,13,0) 30%,rgba(14,14,13,.55) 62%,var(--black) 100%)}
-.fhero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+.fhero .wrap{position:relative;z-index:1;padding-bottom:72px;padding-top:110px;width:100%;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.fhero .wrap>div{min-width:0}
+.fhero h1{overflow-wrap:break-word}
+.fhero .poster{margin:0;justify-self:end;align-self:center;width:100%;max-width:330px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(244,241,234,.12)}
+.fhero .poster img{position:static;display:block;width:100%;height:auto;opacity:1}
+@media(max-width:900px){.fhero .wrap{grid-template-columns:1fr;gap:40px}.fhero .poster{justify-self:start;max-width:300px}}
 .fhero .by{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:.42em;color:var(--amber);font-size:clamp(18px,2.4vw,28px)}
-.fhero h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(76px,15vw,200px);line-height:.86;letter-spacing:.005em;margin-top:6px}
+.fhero h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(60px,10vw,150px);line-height:.86;letter-spacing:.005em;margin-top:6px}
 .fhero .tl{font-size:clamp(20px,2.4vw,27px);color:var(--bone);max-width:680px;margin:22px 0 30px;opacity:.92}
 .status{display:inline-flex;gap:10px;align-items:center;font-family:'JetBrains Mono';font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--bone);border:1px solid rgba(244,241,234,.35);padding:8px 14px;border-radius:999px;margin-bottom:26px;background:rgba(14,14,13,.4)}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
@@ -74,6 +79,12 @@ section{padding:100px 0}
 /* cast */
 .cast{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--rule-dark)}
 .who{padding:30px 30px 34px 0;border-bottom:1px solid var(--rule-dark)}
+.who .st{display:inline-block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey);border:1px solid var(--rule-dark);padding:4px 8px;margin-bottom:14px}
+.who .st.on{color:var(--black);background:var(--amber);border-color:var(--amber)}
+.credits{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--rule-dark);padding-top:28px}
+.credits .l{font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber)}
+.credits p{color:var(--bone);font-size:17px;margin-top:8px}
+@media(max-width:900px){.credits{grid-template-columns:1fr 1fr}}
 .who .role{font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
 .who h3{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:44px;letter-spacing:.01em;margin-top:6px}
 .who .cr{color:var(--grey);font-size:15px;margin-top:4px}
@@ -172,11 +183,14 @@ section{padding:100px 0}
 <header class="fhero">
   <img src="img/projectionist/keyart.jpg" alt="A young man sits alone in an empty movie theater under the projector's beam, a box of popcorn on the seat beside him.">
   <div class="wrap">
+    <div>
     <p class="status"><i></i>Offering 01 · Coming soon</p>
     <p class="by">Joe R. Lansdale's</p>
     <h1>The<br>Projectionist</h1>
     <p class="tl">A quiet projectionist in a small East Texas town. Mobsters come for the theater he calls home, and his dark past answers.</p>
     <a class="btn amberb" href="#reserve">Reserve a spot</a><a class="btn ghost" href="#story">The story</a>
+    </div>
+    <figure class="poster"><img src="img/projectionist/poster.jpg" alt="The Projectionist poster: a projector beam cuts through a dark theater. Tagline: He's been watching the whole time. Coming 2027."></figure>
   </div>
 </header>
 
@@ -222,13 +236,25 @@ section{padding:100px 0}
 <section id="cast">
   <div class="wrap">
     <p class="mono k">Reel 2 · The players</p>
-    <h2 class="title" style="font-size:clamp(56px,8vw,104px)">Attached.</h2>
+    <h2 class="title" style="font-size:clamp(56px,8vw,104px)">The players.</h2>
+    <p class="big" style="color:var(--grey);max-width:760px">Five attached, two ready to take an offer, three in consideration.</p>
     <div class="cast">
-      <div class="who"><p class="role">The Projectionist</p><h3>James Paxton</h3><p class="cr">Twisters · The Cleaner · Agents of S.H.I.E.L.D.</p><p class="d">Shy, quiet, content to observe the world from the booth. An abusive father, a mother who vanished, and a dark past few people know about.</p></div>
-      <div class="who"><p class="role">Bert</p><h3>Bruce Campbell</h3><p class="cr">Evil Dead · Bubba Ho-Tep · Burn Notice</p><p class="d">Rescuer, mentor, father figure. His quiet life as the town's projectionist was the reward, or penance, for a sharper-edged life before.</p></div>
-      <div class="who"><p class="role">Luther</p><h3>James Purefoy</h3><p class="cr">A Knight's Tale · Rome · Hap and Leonard</p><p class="d">Usually found sitting in the park, watching the world go by. Like Bert, his calm follows a life of violence. Loyalty pulls him into one last encounter.</p></div>
-      <div class="who"><p class="role">Sally</p><h3>Kasey Lansdale</h3><p class="cr">Talking Horse Productions</p><p class="d">She had dreams once. Now she's ushering at Mr. Lowenstein's theater. When threats spring up to her job and her life, she starts looking for a way out.</p></div>
-      <div class="who"><p class="role">Chuck</p><h3>Arthur Redcloud</h3><p class="cr">The Revenant · Pluribus · Our Flag Means Death</p><p class="d">A local gangster with a sour disposition but a flair for style.</p></div>
+      <div class="who"><p class="st on">Attached</p><p class="role">The Projectionist</p><h3>James Paxton</h3><p class="cr">Twisters · The Cleaner · Agents of S.H.I.E.L.D.</p><p class="d">Shy, quiet, content to observe the world from the booth. An abusive father, a mother who vanished, and a dark past few people know about.</p></div>
+      <div class="who"><p class="st on">Attached</p><p class="role">Bert</p><h3>Bruce Campbell</h3><p class="cr">Evil Dead · Bubba Ho-Tep · Burn Notice</p><p class="d">Rescuer, mentor, father figure. His quiet life as the town's projectionist was the reward, or penance, for a sharper-edged life before.</p></div>
+      <div class="who"><p class="st on">Attached</p><p class="role">Luther</p><h3>James Purefoy</h3><p class="cr">A Knight's Tale · Rome · Hap and Leonard</p><p class="d">Usually found sitting in the park, watching the world go by. Like Bert, his calm follows a life of violence. Loyalty pulls him into one last encounter.</p></div>
+      <div class="who"><p class="st on">Attached</p><p class="role">Sally</p><h3>Kasey Lansdale</h3><p class="cr">Talking Horse Productions</p><p class="d">She had dreams once. Now she's ushering at Mr. Lowenstein's theater. When threats spring up to her job and her life, she starts looking for a way out.</p></div>
+      <div class="who"><p class="st on">Attached</p><p class="role">Chuck</p><h3>Arthur Redcloud</h3><p class="cr">The Revenant · Pluribus · Our Flag Means Death</p><p class="d">A local gangster with a sour disposition but a flair for style.</p></div>
+      <div class="who"><p class="st">Will take offer</p><p class="role">Kent</p><h3>Lou Diamond Phillips</h3><p class="cr">Stand and Deliver · La Bamba · Longmire</p><p class="d">The Projectionist's father. A one-time gangster who never could tell the people he was supposed to rough up from the family around him. But there's always a bigger, meaner fish.</p></div>
+      <div class="who"><p class="st">Will take offer</p><p class="role">Buster</p><h3>Joe Pantoliano</h3><p class="cr">The Matrix · Memento · The Sopranos</p><p class="d">Small-town mob boss hiding behind a pet cemetery business. Petty and grandiose, genial on the surface, with a casual menace that can explode at any moment.</p></div>
+      <div class="who"><p class="st">In consideration</p><p class="role">Rita</p><h3>Nikki Dixon</h3><p class="cr">Hypnotic · The Killer · Queen of the South</p><p class="d">Buster's secret weapon. A stone-cold gunslinger who runs every room she enters. She knows how to charm a mark. When that fails, she has her guns.</p></div>
+      <div class="who"><p class="st">In consideration</p><p class="role">Mr. Lowenstein</p><h3>Harrison Page</h3><p class="cr">Lionheart · Magazine Dreams · JAG</p><p class="d">Kind and humble, he wants a few more years running his movie house. An accumulator of strays: Bert, his young protégé and Sally. He sees the writing on the wall when Buster's goons come knocking.</p></div>
+      <div class="who"><p class="st">In consideration</p><p class="role">Jenkins</p><h3>Joey Diaz</h3><p class="cr">The Many Saints of Newark · The Longest Yard · Spider-Man 2</p><p class="d">A local gangster who is both quirky and dangerous.</p></div>
+    </div>
+    <div class="credits">
+      <div><p class="l">Directed by</p><p>Joe R. Lansdale</p></div>
+      <div><p class="l">Written by</p><p>Keith Lansdale, from the story by Joe R. Lansdale</p></div>
+      <div><p class="l">Producers</p><p>King Hollis, Cary Brown, Terri Piñon</p></div>
+      <div><p class="l">Executive producers</p><p>Joe R. Lansdale, Kasey Lansdale, Jonathan Levit, Michael Cain, Norry Niven, Mike Denton</p></div>
     </div>
     <div class="reunion">
       <p class="t">The Lansdale reunion</p>

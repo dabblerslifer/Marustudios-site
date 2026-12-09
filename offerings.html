@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offerings · Maru Studio</title>
+<meta name="description" content="Films and series coming to Maru. First up: Joe R. Lansdale's The Projectionist.">
+<meta property="og:title" content="Offerings · Maru Studio">
+<meta property="og:description" content="Films and series coming to Maru. First up: Joe R. Lansdale's The Projectionist.">
+<meta property="og:image" content="img/projectionist/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0E0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Maru">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{padding:100px 0 60px}
+.hero .lede{font-size:clamp(19px,2.2vw,24px);color:var(--grey);max-width:640px;margin-top:24px}
+.slate{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:110px}
+@media(max-width:1000px){.slate{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.slate{grid-template-columns:1fr}}
+.tile{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule-dark);background:#121211;transition:border-color .2s}
+.tile:hover{border-color:var(--grey)}
+.tile .art{aspect-ratio:2/3;position:relative;overflow:hidden;background:#000}
+.tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.tile .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85) 100%)}
+.tile .ttl{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
+.tile .by{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:.32em;color:#D9A04A;font-size:17px}
+.tile .nm{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:60px;line-height:.88;margin-top:2px}
+.tile .meta{padding:20px 24px 24px}
+.tile .st{display:inline-flex;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--bone)}
+.tile .st i{width:7px;height:7px;border-radius:50%;background:#D9A04A}
+.tile .meta p{color:var(--grey);font-size:16px;margin-top:10px}
+.tile .row{display:flex;gap:18px;margin-top:14px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--grey)}
+.tile.soon .art{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#2a2926 0%,#121211 60%)}
+.tile.soon .art::after{display:none}
+.tile.soon .dot{width:38%;aspect-ratio:1;border-radius:50%;border:1px solid var(--rule-dark)}
+.tile.soon .st i{background:var(--grey)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Maru Studio home"><div class="dot"></div><span>MARU</span></a>
+    <div class="links">
+      <a href="./#how">How it works</a>
+      <a href="learn.html">Learn</a>
+      <a href="faq.html">FAQ</a>
+      <a class="login" href="https://marustudios-site.vercel.app/login">Investor Login</a>
+      <a class="btn sm" href="./#join">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="mono k">The slate</p>
+    <h1 style="font-size:clamp(52px,9vw,112px)">Offerings.</h1>
+    <p class="lede">Every film on Maru is vetted before it's listed. Reserve a spot on anything coming soon and you'll hear first when it opens.</p>
+  </div>
+</header>
+
+<div class="wrap slate">
+  <a class="tile" href="projectionist.html">
+    <div class="art">
+      <img src="img/projectionist/keyart.jpg" alt="The Projectionist key art: a young man alone in an empty theater.">
+      <div class="ttl"><p class="by">Joe R. Lansdale's</p><p class="nm">The<br>Projectionist</p></div>
+    </div>
+    <div class="meta">
+      <p class="st"><i></i>Offering 01 · Coming soon</p>
+      <p>A quiet projectionist. A small East Texas town. Mobsters come for the theater he calls home, and his dark past answers.</p>
+      <div class="row"><span>Crime thriller</span><span>$2.5M</span><span>Dallas</span></div>
+    </div>
+  </a>
+  <a class="tile soon" href="./#join">
+    <div class="art"><div class="dot"></div></div>
+    <div class="meta">
+      <p class="st"><i></i>Offering 02 · In underwriting</p>
+      <p>The next film is in review now. Join the waitlist to hear when it's announced.</p>
+    </div>
+  </a>
+  <a class="tile soon" href="example.html">
+    <div class="art"><div class="dot"></div></div>
+    <div class="meta">
+      <p class="st"><i></i>Illustrative deal</p>
+      <p>New to film investing? Walk through a made-up deal from $500 to the premiere.</p>
+    </div>
+  </a>
+</div>
+
+<div class="legal">
+  <div class="wrap">
+    <p>Maru Studio is not currently offering securities, and this website is not an offer to sell or a solicitation of an offer to buy any security. No money or other consideration is being solicited, and if sent in response, will not be accepted. An indication of interest involves no obligation or commitment of any kind.</p>
+    <p>Investing in films and series is speculative and involves a high degree of risk, including the loss of your entire investment. Any future offering will be made only through official offering materials.</p>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <img src="logo-light.svg" alt="Maru Studio">
+    <p class="mono">Dallas, Texas · <a href="mailto:bbridges@marustudios.com">bbridges@marustudios.com</a> · © 2026 Maru Studio</p>
+  </div>
+</footer>
+</body>
+</html>

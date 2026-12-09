@@ -9,6 +9,8 @@ A single-page site (no build step) for Maru Studio's fan waitlist. Host it free 
 
 ## Pages
 - `index.html`: the fan waitlist
+- `offerings.html`: the slate of current and upcoming offerings
+- `projectionist.html`: Offering 01, The Projectionist (coming soon, reserve-a-spot form). Images in `img/projectionist/`
 - `example.html`: an interactive walkthrough of a hypothetical deal
 - `learn.html`: a plain-English guide to film finance
 - `faq.html`: frequently asked questions
